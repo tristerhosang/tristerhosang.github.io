@@ -271,7 +271,7 @@ function MediaItem({ item }: { item: Media }) {
   )
 }
 
-function MediaStrip({ media, colors }: { media?: Media[]; colors?: string[] }) {
+function MediaStrip({ media }: { media?: Media[] }) {
   const track = useRef<HTMLDivElement>(null)
   const scroll = (dir: number) =>
     track.current?.scrollBy({ left: dir * 320, behavior: 'smooth' })
@@ -283,11 +283,6 @@ function MediaStrip({ media, colors }: { media?: Media[]; colors?: string[] }) {
       <div className="media-track" ref={track}>
         {media?.map((m) => (
           <MediaItem key={m.src} item={m} />
-        ))}
-        {colors?.map((c) => (
-          <div key={c} className="swatch" style={{ backgroundColor: c, color: inkOn(c) }}>
-            <span>{c}</span>
-          </div>
         ))}
       </div>
       <button className="car-btn right" onClick={() => scroll(1)} aria-label="Scroll right">
@@ -327,7 +322,22 @@ function Section({
 function ProjectCard({ p }: { p: Project }) {
   return (
     <article className="project">
-      <h3>{p.title}</h3>
+      <div className="project-top">
+        <h3>{p.title}</h3>
+        {p.colors && p.colors.length > 0 && (
+          <div className="palette" aria-label="Brand colours">
+            {p.colors.map((c) => (
+              <div
+                key={c}
+                className="swatch"
+                style={{ backgroundColor: c, color: inkOn(c) }}
+              >
+                <span>{c}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
       <p>{p.description}</p>
       {p.delivered && (
         <p className="delivered">
@@ -341,13 +351,23 @@ function ProjectCard({ p }: { p: Project }) {
           ))}
         </ul>
       )}
-      {(p.media?.length || p.colors?.length) && <MediaStrip media={p.media} colors={p.colors} />}
+      {p.media && p.media.length > 0 && <MediaStrip media={p.media} />}
     </article>
   )
 }
 
 function App() {
   const [active, setActive] = useState('branding')
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const close = (e: MouseEvent) => {
+      if (!(e.target as HTMLElement).closest('.site-nav')) setMenuOpen(false)
+    }
+    document.addEventListener('click', close)
+    return () => document.removeEventListener('click', close)
+  }, [menuOpen])
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -372,11 +392,25 @@ function App() {
           <a className="brand" href="#top">
             Trister Hosang
           </a>
-          <nav aria-label="Primary">
-            <ul className="nav-pills">
+          <nav className="site-nav" aria-label="Primary">
+            <button
+              className={`menu-toggle${menuOpen ? ' open' : ''}`}
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-expanded={menuOpen}
+              aria-label="Toggle menu"
+            >
+              <span />
+              <span />
+              <span />
+            </button>
+            <ul className={`nav-pills${menuOpen ? ' open' : ''}`}>
               {NAV.map((item) => (
                 <li key={item.id}>
-                  <a className={`pill${active === item.id ? ' active' : ''}`} href={`#${item.id}`}>
+                  <a
+                    className={`pill${active === item.id ? ' active' : ''}`}
+                    href={`#${item.id}`}
+                    onClick={() => setMenuOpen(false)}
+                  >
                     {item.label}
                   </a>
                 </li>

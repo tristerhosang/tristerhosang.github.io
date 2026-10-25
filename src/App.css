@@ -36,6 +36,58 @@
   font-size: 16px;
 }
 
+.site-nav {
+  position: relative;
+}
+
+.menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  background: var(--pill);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+  padding: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: #cfd6e2;
+  transition:
+    transform 0.2s,
+    opacity 0.2s,
+    background 0.2s;
+}
+
+.menu-toggle.open {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.menu-toggle.open span {
+  background: #fff;
+}
+
+.menu-toggle.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 .nav-pills {
   list-style: none;
   display: flex;
@@ -212,6 +264,19 @@ section {
   margin-bottom: 36px;
 }
 
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.project-top h3 {
+  margin: 0;
+}
+
 .project h3 {
   font-family: var(--sub);
   text-transform: uppercase;
@@ -362,22 +427,26 @@ section {
 
 /* ---------- brand colour swatches ---------- */
 
+.palette {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .swatch {
-  flex: 0 0 auto;
-  width: 88px;
-  height: 100px;
-  border-radius: 10px;
+  width: 52px;
+  height: 60px;
+  border-radius: 8px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: 10px;
+  padding-bottom: 6px;
   box-sizing: border-box;
-  scroll-snap-align: start;
 }
 
 .swatch span {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10px;
 }
 
 /* ---------- footer ---------- */
@@ -418,15 +487,52 @@ section {
     height: 56px;
     font-size: 30px;
   }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-pills {
+    display: none;
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    min-width: 250px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    z-index: 60;
+  }
+
+  .nav-pills.open {
+    display: flex;
+    animation: menu-in 0.16s ease-out;
+  }
+
+  .nav-pills .pill {
+    text-align: left;
+    padding: 12px 16px;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (max-width: 640px) {
   .container {
     padding-inline: 20px;
-  }
-
-  .header-inner {
-    justify-content: center;
   }
 
   .skills-grid {
