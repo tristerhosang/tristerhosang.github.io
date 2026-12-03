@@ -239,14 +239,6 @@ const ART: Project[] = [
   },
 ]
 
-function inkOn(hex: string) {
-  const n = parseInt(hex.replace('#', ''), 16)
-  const r = (n >> 16) & 255
-  const g = (n >> 8) & 255
-  const b = n & 255
-  return 0.299 * r + 0.587 * g + 0.114 * b > 160 ? '#20242e' : '#f4f6f9'
-}
-
 function MediaItem({ item }: { item: Media }) {
   const [failed, setFailed] = useState(false)
   return (
@@ -310,9 +302,6 @@ function Section({
           <h2>{title}</h2>
           <span className="section-num">{num}</span>
         </div>
-        <a className="pill pill-solid about-pill" href="#about">
-          About Me
-        </a>
         {children}
       </div>
     </section>
@@ -322,27 +311,22 @@ function Section({
 function ProjectCard({ p }: { p: Project }) {
   return (
     <article className="project">
-      <div className="project-top">
-        <h3>{p.title}</h3>
-        {p.colors && p.colors.length > 0 && (
-          <div className="palette" aria-label="Brand colours">
-            {p.colors.map((c) => (
-              <div
-                key={c}
-                className="swatch"
-                style={{ backgroundColor: c, color: inkOn(c) }}
-              >
-                <span>{c}</span>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+      <h3>{p.title}</h3>
       <p>{p.description}</p>
       {p.delivered && (
         <p className="delivered">
           <strong>Delivered</strong> — {p.delivered}
         </p>
+      )}
+      {p.colors && p.colors.length > 0 && (
+        <div className="palette">
+          <strong className="palette-label">Brand palette</strong>
+          <div className="palette-bars">
+            {p.colors.map((c) => (
+              <div key={c} className="swatch-block" style={{ backgroundColor: c }} title={c} />
+            ))}
+          </div>
+        </div>
       )}
       {p.highlights && p.highlights.length > 0 && (
         <ul className="highlight-list">
@@ -426,7 +410,6 @@ function App() {
             <p className="eyebrow">Graphic Design Portfolio — 2026</p>
             <h1>Trister Hosang</h1>
             <p className="role">Graphic Designer</p>
-            <p className="tagline">This portfolio contains some of my work and assignments.</p>
           </div>
         </section>
 

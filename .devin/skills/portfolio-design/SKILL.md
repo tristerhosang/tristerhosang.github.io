@@ -35,26 +35,29 @@ Fonts (Google Fonts `@import` at top of `index.css`):
 ## Signature elements — reuse, don't reinvent
 
 1. **Dot-grid background** — set on `body` via `radial-gradient` dots at 26px.
-2. **Pill nav** — `.pill` chips; `.active` / `.pill-solid` = orange fill.
-   Scroll-spy (`IntersectionObserver`) sets active state. On ≤900px it collapses
-   into `.menu-toggle` hamburger → morphs to orange X → `.nav-pills.open`
-   dropdown panel (see "Responsive").
+2. **Numbered text nav** — `.nav-pills .pill` are plain uppercase Oswald links
+   auto-numbered `01–05` (CSS counter, orange) with an orange underline that
+   grows in on hover/`.active`. Scroll-spy (`IntersectionObserver`) sets active
+   state. No chip/pill backgrounds. On ≤1080px the nav collapses into a
+   `.menu-toggle` hamburger → morphs to orange X → `.nav-pills.open` dropdown
+   (rows with hairline dividers + orange number, no chip styling).
 3. **Numbered section banner** — `.section-header`: title left, orange square
    badge `.section-num` (the PDF's section numbers 1–5) right. `Section`
    component renders it — pass `num` + `title`.
-4. **"About Me" pill** — `.about-pill` (orange) under every section banner,
-   links to `#about`, as in the PDF.
-5. **Project cards** — `.project`, full-width rows (NOT a grid). Structure:
-   `.project-top` (h3 + `.palette` of `.swatch` chips top-right) → description →
-   `.delivered` (bold "DELIVERED" prefix) → `.highlight-list` chips → `.media-strip`.
-6. **Media carousel** — `.media-strip` > `.media-track` (scroll-snap flex row)
-   with `.car-btn` orange arrow buttons; items are `.media-item` figures: a
-   200px `.media-frame` (light `--media-bg` box) + `.cap` caption. Videos render
-   `<video controls>` in the same frame. Missing files → `.missing` placeholder
-   showing the expected path — keep this behavior.
-7. **Colour swatches** — `.swatch` = 52×60 colour block with hex code at bottom;
-   `inkOn(hex)` picks light/dark label colour. They belong in `.project-top`,
-   never inside the carousel.
+4. **Project cards** — `.project`, full-width rows (NOT a grid). Structure:
+   `h3` → description → `.delivered` (bold "DELIVERED" prefix) → `.palette`
+   colour bar → `.highlight-list` chips → `.media-strip`.
+5. **Media carousel** — `.media-strip` > `.media-track` (scroll-snap flex row,
+   `safe center` justified) with `.car-btn` orange arrows; `.media-item` figures
+   flex to fill the row (`flex: 1 0 180px`, max 340px), each a square
+   `.media-frame` (light `--media-bg` box, `aspect-ratio: 1`) + `.cap` caption.
+   Videos render `<video controls>` in the same frame. Missing files →
+   `.missing` placeholder showing the expected path — keep this behavior.
+6. **Colour palette bar** — `.palette` sits under the description/delivered
+   text: a `BRAND PALETTE` label (`.palette-label`, same Oswald treatment as
+   "DELIVERED") then `.palette-bars` — equal-width `.swatch-block` bars
+   (flex:1, 28px tall, 6px radius), hex kept on `title` tooltip. Never inside
+   the carousel.
 
 ## Content model
 
