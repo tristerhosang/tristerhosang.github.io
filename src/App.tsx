@@ -13,6 +13,10 @@ type Tile = {
   flex?: number
   fit?: 'cover' | 'contain'
   aspect?: number
+  cap?: string
+  palette?: boolean
+  stack?: Tile[]
+  dir?: 'column' | 'row'
 }
 
 type Row = {
@@ -85,11 +89,30 @@ const BRANDING: Project[] = [
     delivered:
       'The curved logo typography used with the playing cards to the top of the logo design highlights the name and arena aspect of the virtual online game space. The bright yellow and red is used to represent the big energy the game is traditionally known to promote against a dark blue backdrop for high contrast.',
     media: [
-      { src: '/assets/branding/all-fours-arena/primary-logo.png', caption: 'Primary logo', bg: '#0e1a2b' },
-      { src: '/assets/branding/all-fours-arena/app-screen.png', caption: 'App', bg: '#0e1a2b' },
-      { src: '/assets/branding/all-fours-arena/wordmark.png', caption: 'wordmark', bg: '#0e1a2b' },
+      {
+        type: 'row',
+        height: 430,
+        tiles: [
+          { img: '/assets/branding/all-fours-arena/primary-logo.png', bg: '#0e1a2b', cap: 'Primary logo' },
+          { img: '/assets/branding/all-fours-arena/app-screen.png', bg: '#0e1a2b', cap: 'App' },
+          {
+            flex: 1.3,
+            stack: [
+              { img: '/assets/branding/all-fours-arena/wordmark.png', bg: '#0e1a2b', cap: 'wordmark', flex: 1 },
+              {
+                flex: 1,
+                dir: 'row',
+                stack: [
+                  { bg: '#f2b604', cap: '#f2b604' },
+                  { bg: '#0e1a2b', cap: '#0e1a2b' },
+                  { bg: '#c62727', cap: '#c62727' },
+                ],
+              },
+            ],
+          },
+        ],
+      },
     ],
-    colors: ['#f2b604', '#0e1a2b', '#c62727'],
   },
   {
     title: 'WebWorks Technology Solutions',
@@ -545,13 +568,36 @@ function MediaItem({ item }: { item: Exclude<Media, Row> }) {
   )
 }
 
-function TileBox({ t }: { t: Tile }) {
+function TileBox({ t, paletteColors }: { t: Tile; paletteColors?: string[] }) {
   const [failed, setFailed] = useState(false)
   const style: CSSProperties = {
     flex: t.flex ?? 1,
     backgroundColor: t.bg,
     backgroundImage: t.bgImg ? `url(${t.bgImg})` : undefined,
     aspectRatio: t.aspect ? `${t.aspect}` : undefined,
+  }
+  if (t.palette && paletteColors?.length) {
+    return (
+      <div className="tile swatch-tile" style={{ flex: t.flex ?? 1 }}>
+        {paletteColors.map((c) => (
+          <div key={c} className="swatch" style={{ backgroundColor: c, color: inkOn(c) }}>
+            <span>{c}</span>
+          </div>
+        ))}
+      </div>
+    )
+  }
+  if (t.stack?.length) {
+    return (
+      <div
+        className={`tile stack-tile${t.dir === 'row' ? ' row' : ''}`}
+        style={{ flex: t.flex ?? 1 }}
+      >
+        {t.stack.map((s, i) => (
+          <TileBox key={i} t={s} paletteColors={paletteColors} />
+        ))}
+      </div>
+    )
   }
   return (
     <div className="tile" style={style}>
@@ -591,11 +637,14 @@ function TileBox({ t }: { t: Tile }) {
           style={{ left: `${l.x}%`, top: `${l.y}%`, width: `${l.w}%`, zIndex: l.z ?? 1 }}
         />
       ))}
+      {t.cap && (
+        <span className={`tile-cap${t.cap.startsWith('#') ? ' hex' : ''}`}>{t.cap}</span>
+      )}
     </div>
   )
 }
 
-function MediaRow({ row }: { row: Row }) {
+function MediaRow({ row, paletteColors }: { row: Row; paletteColors?: string[] }) {
   return (
     <div className="media-row-wrap">
       <div
@@ -603,7 +652,7 @@ function MediaRow({ row }: { row: Row }) {
         style={{ height: row.height ? `min(${row.height}px, 38vw)` : undefined }}
       >
         {row.tiles.map((t, i) => (
-          <TileBox key={i} t={t} />
+          <TileBox key={i} t={t} paletteColors={paletteColors} />
         ))}
       </div>
       {row.caption && <p className="row-cap">{row.caption}</p>}
@@ -633,15 +682,20 @@ function MediaStrip({ media, colors }: { media?: Media[]; colors?: string[] }) {
       column = []
     }
   }
+  const paletteInRow = media?.some(
+    (m) => m.type === 'row' && m.tiles.some((t) => t.palette),
+  )
   media?.forEach((m, i) => {
     if (m.type === 'row') {
       flush()
-      blocks.push(<MediaRow key={`r${i}`} row={m} />)
+      blocks.push(<MediaRow key={`r${i}`} row={m} paletteColors={colors} />)
     } else {
       column.push(<MediaItem key={m.src} item={m} />)
     }
   })
-  colors?.forEach((c) => column.push(<SwatchItem key={c} color={c} />))
+  if (!paletteInRow) {
+    colors?.forEach((c) => column.push(<SwatchItem key={c} color={c} />))
+  }
   flush()
   return <div className="media-strip">{blocks}</div>
 }
