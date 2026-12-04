@@ -1,17 +1,37 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import './App.css'
 
-type Media = {
-  src: string
-  caption: string
-  type?: 'image' | 'video'
-  poster?: string
+type Layer = { src: string; x: number; y: number; w: number; z?: number }
+
+type Tile = {
+  img?: string
+  video?: string
+  yt?: string
+  bg?: string
+  bgImg?: string
+  layers?: Layer[]
+  flex?: number
+  fit?: 'cover' | 'contain'
+  aspect?: number
 }
+
+type Row = {
+  type: 'row'
+  tiles: Tile[]
+  caption?: string
+  height?: number
+  note?: string
+}
+
+type Media =
+  | { type?: 'image' | 'video' | 'yt'; src: string; caption?: string; bg?: string; poster?: string }
+  | Row
 
 type Project = {
   title: string
   description: string
   delivered?: string
+  headImage?: string
   highlights?: string[]
   colors?: string[]
   media?: Media[]
@@ -52,6 +72,11 @@ const SOFTWARE = [
   'Figma',
 ]
 
+const DKB = '/assets/branding/dk-haven'
+const JW = '/assets/branding/johnnie-walker'
+const BAK = '/assets/branding/bakery-affair'
+const GRAY = '#8a8d94'
+
 const BRANDING: Project[] = [
   {
     title: 'All Fours Arena',
@@ -60,9 +85,9 @@ const BRANDING: Project[] = [
     delivered:
       'The curved logo typography used with the playing cards to the top of the logo design highlights the name and arena aspect of the virtual online game space. The bright yellow and red is used to represent the big energy the game is traditionally known to promote against a dark blue backdrop for high contrast.',
     media: [
-      { src: '/assets/branding/all-fours-arena/primary-logo.png', caption: 'Primary logo' },
-      { src: '/assets/branding/all-fours-arena/app-screen.png', caption: 'App' },
-      { src: '/assets/branding/all-fours-arena/wordmark.png', caption: 'wordmark' },
+      { src: '/assets/branding/all-fours-arena/primary-logo.png', caption: 'Primary logo', bg: '#0e1a2b' },
+      { src: '/assets/branding/all-fours-arena/app-screen.png', caption: 'App', bg: '#0e1a2b' },
+      { src: '/assets/branding/all-fours-arena/wordmark.png', caption: 'wordmark', bg: '#0e1a2b' },
     ],
     colors: ['#f2b604', '#0e1a2b', '#c62727'],
   },
@@ -73,10 +98,10 @@ const BRANDING: Project[] = [
     delivered:
       'Created a logo and brand identity that promotes the business as an innovative, modern and easy to engage web and app solutions company. The blue color is used to portray their reliable technical abilities, while the yellow and green communicate their easy to approach and willingness to help and grow the business of their clients.',
     media: [
-      { src: '/assets/branding/webworks/primary-logo.png', caption: 'Primary logo' },
-      { src: '/assets/branding/webworks/secondary-logo.png', caption: 'Secondary logo' },
-      { src: '/assets/branding/webworks/icon.png', caption: 'Icon' },
-      { src: '/assets/branding/webworks/wordmark.png', caption: 'wordmark' },
+      { src: '/assets/branding/webworks/primary-logo.png', caption: 'Primary logo', bg: '#ffc415' },
+      { src: '/assets/branding/webworks/secondary-logo.png', caption: 'Secondary logo', bg: '#ffc415' },
+      { src: '/assets/branding/webworks/icon.png', caption: 'Icon', bg: '#ffffff' },
+      { src: '/assets/branding/webworks/wordmark.png', caption: 'wordmark', bg: '#ffffff' },
     ],
     colors: ['#ffc415', '#4374b9', '#26a64a'],
   },
@@ -87,10 +112,10 @@ const BRANDING: Project[] = [
     delivered:
       'Designed a logo and developed a brand identity that would encourage shoppers to share and use information with others. The design visually promotes a sense of transparency and encourages the building of a community that helps each other find the best grocery prices available.',
     media: [
-      { src: '/assets/branding/barginbuddy/primary-logo.png', caption: 'Primary logo' },
-      { src: '/assets/branding/barginbuddy/secondary-logo.png', caption: 'Secondary logo' },
-      { src: '/assets/branding/barginbuddy/icon.png', caption: 'Icon' },
-      { src: '/assets/branding/barginbuddy/wordmark.png', caption: 'wordmark' },
+      { src: '/assets/branding/barginbuddy/primary-logo.png', caption: 'Primary logo', bg: '#f9a41c' },
+      { src: '/assets/branding/barginbuddy/secondary-logo.png', caption: 'Secondary logo', bg: '#f9a41c' },
+      { src: '/assets/branding/barginbuddy/icon.png', caption: 'Icon', bg: '#d3cfc8' },
+      { src: '/assets/branding/barginbuddy/wordmark.png', caption: 'wordmark', bg: '#d3cfc8' },
     ],
     colors: ['#f9a41c', '#4a5224', '#d3cfc8'],
   },
@@ -101,19 +126,63 @@ const BRANDING: Project[] = [
     delivered:
       'Designed and developed a cohesive logo and brand identity for DK Haven Ltd., reflecting a modern, sophisticated, and timeless aesthetic. Crafted visual elements to ensure a sleek and professional representation across all platforms. Collaborated to align the brand with their core values and services.',
     media: [
-      { src: '/assets/branding/dk-haven/logo.jpg', caption: 'Logo' },
-      { src: '/assets/branding/dk-haven/small-logo.jpeg', caption: 'Logo' },
-      { src: '/assets/branding/dk-haven/card-front.png', caption: 'Card — Front' },
-      { src: '/assets/branding/dk-haven/card-back.png', caption: 'Card — Back' },
-      { src: '/assets/branding/dk-haven/card-inside.jpeg', caption: 'Card — Inside' },
-      { src: '/assets/branding/dk-haven/card-inside1.jpeg', caption: 'Card — Inside' },
-      { src: '/assets/branding/dk-haven/hairpackaging-front.jpeg', caption: 'Packaging — Front' },
-      { src: '/assets/branding/dk-haven/hairpackaging-back.jpeg', caption: 'Packaging — Back' },
-      { src: '/assets/branding/dk-haven/hairpackaging-inside.jpeg', caption: 'Packaging — Inside' },
-      { src: '/assets/branding/dk-haven/top-hairpackaging-front.jpeg', caption: 'Packaging — Front' },
-      { src: '/assets/branding/dk-haven/promotion-bag.png', caption: 'Promotional merchandise' },
-      { src: '/assets/branding/dk-haven/promotion- hairdryer.png', caption: 'Promotional merchandise' },
-      { src: '/assets/branding/dk-haven/promotion-handtowel.png', caption: 'Promotional merchandise' },
+      { src: `${DKB}/logo.jpg`, caption: 'Logo' },
+      {
+        type: 'row',
+        height: 320,
+        tiles: [
+          {
+            bgImg: `${DKB}/dk-haven-background.jpg`,
+            layers: [
+              { src: `${DKB}/businesscard-front.png`, x: 16, y: 12, w: 40, z: 1 },
+              { src: `${DKB}/businesscard-back.png`, x: 44, y: 38, w: 40, z: 2 },
+            ],
+          },
+        ],
+      },
+      {
+        type: 'row',
+        height: 300,
+        tiles: [
+          {
+            bgImg: `${DKB}/dk-haven-background.jpg`,
+            layers: [
+              { src: `${DKB}/giftcard-frontside.jpeg`, x: 14, y: 16, w: 42, z: 1 },
+              { src: `${DKB}/giftcard-backside.jpeg`, x: 44, y: 30, w: 42, z: 2 },
+            ],
+          },
+        ],
+      },
+      {
+        type: 'row',
+        height: 300,
+        tiles: [
+          {
+            bgImg: `${DKB}/dk-haven-background.jpg`,
+            layers: [
+              { src: `${DKB}/promotion-bag.png`, x: 8, y: 18, w: 30, z: 1 },
+              { src: `${DKB}/promotion- hairdryer.png`, x: 36, y: 14, w: 30, z: 2 },
+              { src: `${DKB}/promotion-handtowel.png`, x: 64, y: 20, w: 28, z: 1 },
+            ],
+          },
+        ],
+      },
+      {
+        type: 'row',
+        height: 360,
+        tiles: [
+          {
+            bgImg: `${DKB}/dk-haven-background.jpg`,
+            layers: [
+              { src: `${DKB}/hairpackaging-front.jpeg`, x: 4, y: 30, w: 24, z: 1 },
+              { src: `${DKB}/hair.png`, x: 11, y: 40, w: 15, z: 2 },
+              { src: `${DKB}/top-hairpackaging-front.jpeg`, x: 9, y: 6, w: 18, z: 3 },
+              { src: `${DKB}/hairpackaging-back.jpeg`, x: 38, y: 18, w: 27, z: 1 },
+              { src: `${DKB}/hairpackaging-inside.jpeg`, x: 67, y: 18, w: 27, z: 1 },
+            ],
+          },
+        ],
+      },
     ],
     colors: ['#379d9d', '#222222', '#000000', '#ffffff'],
   },
@@ -124,15 +193,42 @@ const BRANDING: Project[] = [
     delivered:
       'Developed the logo and brand identity for The Bakery Affair, a gluten-free bakery, capturing their focus on health-conscious, inclusive baking. Designed packaging stickers and a product catalog to enhance their visual appeal and streamline customer engagement.',
     media: [
-      { src: '/assets/branding/bakery-affair/logo.jpeg', caption: 'Logo' },
-      { src: '/assets/branding/bakery-affair/Packaging-label.png', caption: 'Packaging label' },
-      { src: '/assets/branding/bakery-affair/Packaging-label1.png', caption: 'Packaging label' },
-      { src: '/assets/branding/bakery-affair/Packaging-label-bg.jpg', caption: 'Packaging label' },
-      { src: '/assets/branding/bakery-affair/business-cardfront.jpeg', caption: 'Business card — Front' },
-      { src: '/assets/branding/bakery-affair/business-cardback.jpeg', caption: 'Business card — Back' },
-      { src: '/assets/branding/bakery-affair/catalog.png', caption: 'Product catalog' },
-      { src: '/assets/branding/bakery-affair/social media post.jpeg', caption: 'Social media post' },
-      { src: '/assets/branding/bakery-affair/social media post1.jpeg', caption: 'Social media post' },
+      {
+        type: 'row',
+        height: 320,
+        tiles: [
+          {
+            flex: 2.2,
+            bg: '#d69447',
+            layers: [
+              { src: `${BAK}/business-cardfront.jpeg`, x: 14, y: 18, w: 36, z: 1 },
+              { src: `${BAK}/business-cardback.jpeg`, x: 52, y: 30, w: 36, z: 2 },
+            ],
+          },
+          { flex: 1, img: `${BAK}/logo.jpeg`, bg: '#ffffff' },
+        ],
+      },
+      {
+        type: 'row',
+        height: 280,
+        tiles: [
+          { bgImg: `${BAK}/Packaging-label-bg.jpg`, img: `${BAK}/Packaging-label.png` },
+          { bgImg: `${BAK}/Packaging-label-bg.jpg`, img: `${BAK}/Packaging-label1.png` },
+          { bg: '#d69447', img: `${BAK}/catalog.png` },
+        ],
+      },
+      {
+        type: 'row',
+        height: 380,
+        tiles: [
+          {
+            fit: 'cover',
+            bgImg: `${BAK}/social media post1.jpeg`,
+            layers: [{ src: `${BAK}/social media post1 image.png`, x: 14, y: 52, w: 30, z: 2 }],
+          },
+          { fit: 'cover', img: `${BAK}/social media post.jpeg` },
+        ],
+      },
     ],
     colors: ['#d69447', '#a79e86', '#000000', '#ffffff'],
   },
@@ -143,71 +239,154 @@ const PRINT_DIGITAL: Project[] = [
     title: 'Johnnie Walker',
     description:
       "Johnnie Walker, a globally recognized Scotch whisky brand, is synonymous with quality and sophistication. While working with A.S. Brydens, I designed promotional materials, including table tents and displays, to support the brand's marketing efforts. These designs were carefully crafted to align with Diageo's strict advertising standards, ensuring compliance and consistency in brand messaging before being distributed to the market.",
+    headImage: `${JW}/logo-johnnie walker.jpg`,
     highlights: ['3D Promotional Display Unit', 'Printed Promotional Materials', 'Client: A.S. Brydens'],
     media: [
-      { src: '/assets/branding/johnnie-walker/logo-johnnie walker.jpg', caption: 'Brand' },
-      { src: '/assets/branding/johnnie-walker/display-1.jpeg', caption: '3D Promotional Display Unit' },
-      { src: '/assets/branding/johnnie-walker/display-2.jpeg', caption: '3D Promotional Display Unit' },
-      { src: '/assets/branding/johnnie-walker/display-3.jpeg', caption: '3D Promotional Display Unit' },
-      { src: '/assets/branding/johnnie-walker/display-4.jpeg', caption: '3D Promotional Display Unit' },
-      { src: '/assets/branding/johnnie-walker/Printed Promotional Material.jpeg', caption: 'Printed Promotional Materials' },
-      { src: '/assets/branding/johnnie-walker/Printed Promotional Material1.jpeg', caption: 'Printed Promotional Materials' },
-      { src: '/assets/branding/johnnie-walker/Printed Promotional Material2.jpeg', caption: 'Printed Promotional Materials' },
-      { src: '/assets/branding/johnnie-walker/table-tent-1.png', caption: 'Table tent' },
-      { src: '/assets/branding/johnnie-walker/table-tent-2.png', caption: 'Table tent' },
-      { src: '/assets/branding/johnnie-walker/table-tent-3.png', caption: 'Table tent' },
+      {
+        type: 'row',
+        height: 240,
+        tiles: [
+          { img: `${JW}/display-1.jpeg`, fit: 'cover' },
+          { img: `${JW}/display-2.jpeg`, fit: 'cover' },
+          { img: `${JW}/display-3.jpeg`, fit: 'cover' },
+          { img: `${JW}/display-4.jpeg`, fit: 'cover' },
+        ],
+      },
+      {
+        type: 'row',
+        caption: 'Printed Promotional Materials',
+        height: 260,
+        tiles: [
+          { img: `${JW}/table-tent-1.png`, bg: GRAY },
+          { img: `${JW}/table-tent-2.png`, bg: GRAY },
+          { img: `${JW}/table-tent-3.png`, bg: GRAY },
+        ],
+      },
+      {
+        type: 'row',
+        height: 260,
+        tiles: [
+          { img: `${JW}/Printed Promotional Material.jpeg`, bg: GRAY, fit: 'cover' },
+          { img: `${JW}/Printed Promotional Material1.jpeg`, bg: GRAY, fit: 'cover' },
+          { img: `${JW}/Printed Promotional Material2.jpeg`, bg: GRAY, fit: 'cover' },
+        ],
+      },
     ],
   },
   {
     title: 'Red Bull',
     description:
       'Red Bull, a leading brand of energy drinks, was one of the brands I supported by creating promotional materials for both printed and digital display menus designed for events.',
+    headImage: '/assets/branding/red-bull/redbull.png',
     highlights: ['Digital Screen Display Cocktail Menu', 'Printed Cocktail Menu'],
     media: [
-      { src: '/assets/branding/red-bull/digital-menu.png', caption: 'Digital screen display cocktail menu' },
-      { src: '/assets/branding/red-bull/printed-menu.png', caption: 'Printed cocktail menu' },
+      {
+        type: 'row',
+        height: 300,
+        tiles: [
+          { img: '/assets/branding/red-bull/printed-menu.png' },
+          { img: '/assets/branding/red-bull/digital-menu.png', fit: 'cover', flex: 1.6 },
+        ],
+      },
     ],
   },
   {
     title: 'Hennessy',
     description:
       'Hennessy, a renowned cognac brand, was among the brands I supported by creating promotional materials, including printed and digital display menus, promoted with other brands for event marketing efforts.',
+    headImage: '/assets/branding/hennessy/logo-hennessy.jpeg',
     highlights: [
       'Backlit poster design — Baileys & Hennessy at Soka in Moka',
       'Digital screen display menu — Hennessy with Red Bull at Club Foreign Bar',
     ],
     media: [
-      { src: '/assets/branding/hennessy/logo-hennessy.jpeg', caption: 'Brand' },
-      { src: '/assets/branding/hennessy/backlit-poster.jpeg', caption: 'Backlit poster design' },
-      { src: '/assets/branding/hennessy/backlit-poster1.png', caption: 'Backlit poster design' },
-      { src: '/assets/branding/hennessy/digital screen display.jpeg', caption: 'Digital screen display menu' },
+      {
+        type: 'row',
+        caption: 'Backlit Poster Design',
+        height: 300,
+        tiles: [
+          { img: '/assets/branding/hennessy/backlit-poster.jpeg', fit: 'cover' },
+          { img: '/assets/branding/hennessy/backlit-poster1.png', fit: 'cover' },
+        ],
+      },
+      {
+        type: 'row',
+        caption: 'Digital Screen Display Menu',
+        height: 360,
+        tiles: [{ img: '/assets/branding/hennessy/digital screen display.jpeg', fit: 'cover' }],
+      },
     ],
   },
   {
     title: 'A.S. Brydens Premium Beverage Catalogue',
     description:
       'This collection features a yearly catalogue I designed for A.S. Brydens premium beverage department. The catalogue highlights their selection of high-end beverages, blending elegant design with clear organization to appeal to their upscale clientele.',
+    headImage: '/assets/print/brydens-catalogue/brydens logo.JPG',
     media: [
-      { src: '/assets/print/brydens-catalogue/catalogue-1.png', caption: 'Catalogue spread' },
-      { src: '/assets/print/brydens-catalogue/catalogue-2.png', caption: 'Catalogue spread' },
-      { src: '/assets/print/brydens-catalogue/catalogue-3.png', caption: 'Catalogue spread' },
-      { src: '/assets/print/brydens-catalogue/catalogue-4.png', caption: 'Catalogue spread' },
+      {
+        type: 'row',
+        height: 400,
+        tiles: [
+          {
+            bg: GRAY,
+            layers: [
+              { src: '/assets/print/brydens-catalogue/catalogue-1.png', x: 4, y: 10, w: 44, z: 1 },
+              { src: '/assets/print/brydens-catalogue/catalogue-2.png', x: 50, y: 16, w: 46, z: 2 },
+              { src: '/assets/print/brydens-catalogue/catalogue-3.png', x: 8, y: 55, w: 40, z: 1 },
+              { src: '/assets/print/brydens-catalogue/catalogue-4.png', x: 52, y: 52, w: 44, z: 2 },
+            ],
+          },
+        ],
+      },
     ],
   },
 ]
 
 const SOCIAL: Project[] = [
   {
+    title: 'All Fours Arena',
+    description:
+      'For the ALL FOURS ARENA online platform game, short video advertisements, carousel and ads for facebook and instagram were created to encourage sign ups, game play and promote some of the games features. One of the videos present below highlights the games responsive feature on different devices and the other promotes the ability to invite friends to your game table for one on one game play.',
+    headImage: '/assets/branding/all-fours-arena/primary-logo.png',
+    media: [
+      {
+        type: 'row',
+        height: 320,
+        tiles: [
+          { video: '/assets/social/social/Anyscreen - promo1_1.mp4' },
+          { video: '/assets/social/social/invite friends promo.mp4' },
+          { img: '/assets/social/social/leaderboard.png', bg: '#0e1a2b' },
+        ],
+      },
+      {
+        type: 'row',
+        height: 280,
+        note: 'A sample of the carousel images designed for posts to engage players.',
+        tiles: [
+          { img: '/assets/social/social/A4ACAROUSEL_Page 1.png', fit: 'cover' },
+          { img: '/assets/social/social/A4ACAROUSEL_Page 2.png', fit: 'cover' },
+          { img: '/assets/social/social/A4ACAROUSEL_Page 5.png', fit: 'cover' },
+          { img: '/assets/social/social/A4ACAROUSEL_Page 6.png', fit: 'cover' },
+        ],
+      },
+    ],
+  },
+  {
     title: 'DK Haven Ltd.',
     description:
-      'Collaborated with DK Haven hair salon and spa to create engaging social media advertisements for Facebook and Instagram. Designed promotional materials for training workshops, staff vacancies, and special events, ensuring a consistent and professional brand presence. Delivered visually appealing campaigns that resonated with their target audience.',
+      'Collaborated with DK Haven hair salon and spa to create engaging social media advertisements for Facebook and Instagram. Designed promotional materials for training workshops and special events, ensuring a consistent and professional brand presence. Delivered visually appealing campaigns that resonated with their target audience.',
+    headImage: '/assets/social/social/icon DK.png',
     media: [
-      { src: '/assets/social/social/icon DK.png', caption: 'Profile' },
-      { src: '/assets/social/social/ad-1.jpeg', caption: 'Facebook / Instagram ad' },
-      { src: '/assets/social/social/ad-2.jpeg', caption: 'Facebook / Instagram ad' },
-      { src: '/assets/social/social/ad-3.jpeg', caption: 'Facebook / Instagram ad' },
-      { src: '/assets/social/social/ad-4.jpeg', caption: 'Facebook / Instagram ad' },
-      { src: '/assets/social/social/ad-5.jpeg', caption: 'Facebook / Instagram ad' },
+      {
+        type: 'row',
+        height: 340,
+        tiles: [
+          { img: '/assets/social/social/ad-5.jpeg', fit: 'cover' },
+          { img: '/assets/social/social/ad-2.jpeg', fit: 'cover' },
+          { img: '/assets/social/social/ad-3.jpeg', fit: 'cover' },
+          { img: '/assets/social/social/ad-1.jpeg', fit: 'cover' },
+        ],
+      },
     ],
   },
 ]
@@ -218,11 +397,16 @@ const THREE_D: Project[] = [
     description:
       '3D models and short animations created in Blender. Each clip below can be played directly in the browser.',
     media: [
-      { src: '/assets/3d/3d/sword.JPG', caption: 'Sword' },
-      { src: '/assets/3d/3d/treasure-chests.JPG', caption: 'Treasure chests' },
-      { src: '/assets/3d/sword-animation.mp4', caption: 'Sword animation', type: 'video' },
-      { src: '/assets/3d/warrior-sword-animation.mp4', caption: 'Warrior walking to sword animation', type: 'video' },
-      { src: '/assets/3d/treasure-chest-animation.mp4', caption: 'Treasure chest animation', type: 'video' },
+      {
+        type: 'row',
+        height: 300,
+        tiles: [
+          { img: '/assets/3d/3d/sword.JPG', fit: 'cover' },
+          { video: '/assets/videos/3d warrior walking to sword.mp4' },
+          { img: '/assets/3d/3d/treasure-chests.JPG', fit: 'cover' },
+          { video: '/assets/videos/treasure chest animation0001-0250.mkv' },
+        ],
+      },
     ],
   },
   {
@@ -230,11 +414,23 @@ const THREE_D: Project[] = [
     description:
       'This animated character and short film, developed during a project-based course, was created using Autodesk Maya and Adobe After Effects. Designed for children aged 4 to 6, it promotes daily teeth-brushing habits through engaging visuals. Two animations were developed for this project: one in 2D and the other in 3D. Both feature the same character, with the 3D version being a shorter adaptation.',
     media: [
-      { src: '/assets/3d/3d/2d-animation.JPG', caption: '2D animation' },
-      { src: '/assets/3d/3d/3d-character.JPG', caption: '3D character' },
-      { src: '/assets/3d/3d/3d-character-color.JPG', caption: '3D character with color' },
-      { src: '/assets/3d/2d-animation.mp4', caption: '2D animation', type: 'video' },
-      { src: '/assets/3d/3d-animation.mp4', caption: '3D animation', type: 'video' },
+      {
+        type: 'row',
+        height: 300,
+        tiles: [
+          { img: '/assets/3d/3d/2d-character.JPG', fit: 'cover' },
+          { img: '/assets/3d/3d/3d-character.JPG', fit: 'cover' },
+          { img: '/assets/3d/3d/3d-character-color.JPG', fit: 'cover' },
+        ],
+      },
+      {
+        type: 'row',
+        height: 0,
+        tiles: [
+          { yt: 'Yr694s0L1hs', aspect: 16 / 9 },
+          { yt: 'ZxOCkL-HGNE', aspect: 16 / 9 },
+        ],
+      },
     ],
   },
 ]
@@ -246,11 +442,25 @@ const ART: Project[] = [
       'My passion for painting and creating art marks the beginning of my journey into digital art and design. Art remains a significant influence on my work, inspiring creativity and exploration.',
     highlights: ['Realism art', 'Abstract art'],
     media: [
-      { src: '/assets/art/fine art/sweet-crab.JPG', caption: 'Sweet Crab' },
-      { src: '/assets/art/fine art/fracture.jpg', caption: 'Fracture' },
-      { src: '/assets/art/fine art/celestial-prism.JPG', caption: 'Celestial Prism' },
-      { src: '/assets/art/fine art/snow-cone.png', caption: 'Snow Cone' },
-      { src: '/assets/art/fine art/Batteaux Bay.JPG', caption: 'Batteaux Bay' },
+      {
+        type: 'row',
+        caption: 'Realism art',
+        height: 400,
+        tiles: [
+          { img: '/assets/art/fine art/sweet-crab.JPG', fit: 'cover' },
+          { img: '/assets/art/fine art/Batteaux Bay.JPG', fit: 'cover', flex: 1.6 },
+        ],
+      },
+      {
+        type: 'row',
+        caption: 'Abstract art',
+        height: 400,
+        tiles: [
+          { img: '/assets/art/fine art/fracture.jpg', fit: 'cover' },
+          { img: '/assets/art/fine art/celestial-prism.JPG', fit: 'cover' },
+          { img: '/assets/art/fine art/snow-cone jook.png', fit: 'cover' },
+        ],
+      },
     ],
   },
   {
@@ -258,19 +468,46 @@ const ART: Project[] = [
     description:
       'Exploring the intricate details of the natural world through micro photography has been a rewarding creative pursuit. Many of the featured photographs capture insects and plants from my close surroundings, highlighting the beauty often overlooked in everyday life.',
     media: [
-      { src: '/assets/art/fine art/micro-1 (1).jpeg', caption: 'Micro photography' },
-      { src: '/assets/art/fine art/micro-2.jpeg', caption: 'Micro photography' },
-      { src: '/assets/art/fine art/micro-3.jpeg', caption: 'Micro photography' },
-      { src: '/assets/art/fine art/micro-4.jpg', caption: 'Micro photography' },
+      {
+        type: 'row',
+        height: 300,
+        tiles: [
+          { img: '/assets/art/fine art/micro-1 (1).jpeg', fit: 'cover' },
+          { img: '/assets/art/fine art/micro-2.jpeg', fit: 'cover' },
+        ],
+      },
+      {
+        type: 'row',
+        height: 300,
+        tiles: [
+          { img: '/assets/art/fine art/micro-3.jpeg', fit: 'cover' },
+          { img: '/assets/art/fine art/micro-4.jpg', fit: 'cover' },
+        ],
+      },
     ],
   },
 ]
 
-function MediaItem({ item }: { item: Media }) {
+function inkOn(hex: string) {
+  const n = parseInt(hex.replace('#', ''), 16)
+  const r = (n >> 16) & 255
+  const g = (n >> 8) & 255
+  const b = n & 255
+  return 0.299 * r + 0.587 * g + 0.114 * b > 160 ? '#20242e' : '#f4f6f9'
+}
+
+function MediaItem({ item }: { item: Exclude<Media, Row> }) {
   const [failed, setFailed] = useState(false)
+  const [ratio, setRatio] = useState<number>()
   return (
     <figure className="media-item">
-      <div className={`media-frame${failed ? ' missing' : ''}`}>
+      <div
+        className={`media-frame${failed ? ' missing' : ''}`}
+        style={{
+          aspectRatio: item.type === 'yt' ? '16 / 9' : ratio ? `${ratio}` : '1',
+          backgroundColor: item.bg,
+        }}
+      >
         {failed ? (
           <span className="missing-hint">{item.src}</span>
         ) : item.type === 'video' ? (
@@ -279,10 +516,28 @@ function MediaItem({ item }: { item: Media }) {
             poster={item.poster}
             controls
             preload="metadata"
+            onLoadedMetadata={(e) =>
+              setRatio(e.currentTarget.videoWidth / e.currentTarget.videoHeight)
+            }
             onError={() => setFailed(true)}
           />
+        ) : item.type === 'yt' ? (
+          <iframe
+            src={`https://www.youtube.com/embed/${item.src}`}
+            title={item.caption ?? 'YouTube video'}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
         ) : (
-          <img src={item.src} alt={item.caption} loading="lazy" onError={() => setFailed(true)} />
+          <img
+            src={item.src}
+            alt={item.caption}
+            loading="lazy"
+            onLoad={(e) =>
+              setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)
+            }
+            onError={() => setFailed(true)}
+          />
         )}
       </div>
       <figcaption className="cap">{item.caption}</figcaption>
@@ -290,25 +545,105 @@ function MediaItem({ item }: { item: Media }) {
   )
 }
 
-function MediaStrip({ media }: { media?: Media[] }) {
-  const track = useRef<HTMLDivElement>(null)
-  const scroll = (dir: number) =>
-    track.current?.scrollBy({ left: dir * 320, behavior: 'smooth' })
+function TileBox({ t }: { t: Tile }) {
+  const [failed, setFailed] = useState(false)
+  const style: CSSProperties = {
+    flex: t.flex ?? 1,
+    backgroundColor: t.bg,
+    backgroundImage: t.bgImg ? `url(${t.bgImg})` : undefined,
+    aspectRatio: t.aspect ? `${t.aspect}` : undefined,
+  }
   return (
-    <div className="media-strip">
-      <button className="car-btn left" onClick={() => scroll(-1)} aria-label="Scroll left">
-        ‹
-      </button>
-      <div className="media-track" ref={track}>
-        {media?.map((m) => (
-          <MediaItem key={m.src} item={m} />
-        ))}
-      </div>
-      <button className="car-btn right" onClick={() => scroll(1)} aria-label="Scroll right">
-        ›
-      </button>
+    <div className="tile" style={style}>
+      {t.yt ? (
+        <iframe
+          src={`https://www.youtube.com/embed/${t.yt}`}
+          title="YouTube video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+        />
+      ) : t.video ? (
+        failed ? (
+          <span className="missing-hint">{t.video}</span>
+        ) : (
+          <video src={t.video} controls preload="metadata" onError={() => setFailed(true)} />
+        )
+      ) : t.img ? (
+        failed ? (
+          <span className="missing-hint">{t.img}</span>
+        ) : (
+          <img
+            src={t.img}
+            alt=""
+            loading="lazy"
+            className={t.fit === 'cover' ? 'cover' : 'tile-img'}
+            onError={() => setFailed(true)}
+          />
+        )
+      ) : null}
+      {t.layers?.map((l) => (
+        <img
+          key={l.src}
+          src={l.src}
+          alt=""
+          loading="lazy"
+          className="tile-layer"
+          style={{ left: `${l.x}%`, top: `${l.y}%`, width: `${l.w}%`, zIndex: l.z ?? 1 }}
+        />
+      ))}
     </div>
   )
+}
+
+function MediaRow({ row }: { row: Row }) {
+  return (
+    <div className="media-row-wrap">
+      <div
+        className={`media-row${row.height === 0 ? ' auto' : ''}`}
+        style={{ height: row.height ? `min(${row.height}px, 38vw)` : undefined }}
+      >
+        {row.tiles.map((t, i) => (
+          <TileBox key={i} t={t} />
+        ))}
+      </div>
+      {row.caption && <p className="row-cap">{row.caption}</p>}
+      {row.note && <p className="media-note">{row.note}</p>}
+    </div>
+  )
+}
+
+function SwatchItem({ color }: { color: string }) {
+  return (
+    <div className="swatch" style={{ backgroundColor: color, color: inkOn(color) }}>
+      <span>{color}</span>
+    </div>
+  )
+}
+
+function MediaStrip({ media, colors }: { media?: Media[]; colors?: string[] }) {
+  const blocks: ReactNode[] = []
+  let column: ReactNode[] = []
+  const flush = () => {
+    if (column.length) {
+      blocks.push(
+        <div className="media-track" key={`m${blocks.length}`}>
+          {column}
+        </div>,
+      )
+      column = []
+    }
+  }
+  media?.forEach((m, i) => {
+    if (m.type === 'row') {
+      flush()
+      blocks.push(<MediaRow key={`r${i}`} row={m} />)
+    } else {
+      column.push(<MediaItem key={m.src} item={m} />)
+    }
+  })
+  colors?.forEach((c) => column.push(<SwatchItem key={c} color={c} />))
+  flush()
+  return <div className="media-strip">{blocks}</div>
 }
 
 function Section({
@@ -338,23 +673,22 @@ function Section({
 function ProjectCard({ p }: { p: Project }) {
   return (
     <article className="project">
-      <h3>{p.title}</h3>
-      <p>{p.description}</p>
-      {p.delivered && (
-        <p className="delivered">
-          <strong>Delivered</strong> — {p.delivered}
-        </p>
-      )}
-      {p.colors && p.colors.length > 0 && (
-        <div className="palette">
-          <strong className="palette-label">Brand palette</strong>
-          <div className="palette-bars">
-            {p.colors.map((c) => (
-              <div key={c} className="swatch-block" style={{ backgroundColor: c }} title={c} />
-            ))}
-          </div>
+      <div className="project-head">
+        <div className="project-copy">
+          <h3>{p.title}</h3>
+          <p>{p.description}</p>
+          {p.delivered && (
+            <p className="delivered">
+              <strong>Delivered</strong> — {p.delivered}
+            </p>
+          )}
         </div>
-      )}
+        {p.headImage && (
+          <div className="desc-img">
+            <img src={p.headImage} alt={`${p.title} logo`} />
+          </div>
+        )}
+      </div>
       {p.highlights && p.highlights.length > 0 && (
         <ul className="highlight-list">
           {p.highlights.map((h) => (
@@ -362,7 +696,9 @@ function ProjectCard({ p }: { p: Project }) {
           ))}
         </ul>
       )}
-      {p.media && p.media.length > 0 && <MediaStrip media={p.media} />}
+      {((p.media && p.media.length > 0) || (p.colors && p.colors.length > 0)) && (
+        <MediaStrip media={p.media} colors={p.colors} />
+      )}
     </article>
   )
 }
@@ -541,9 +877,6 @@ function App() {
               <p>
                 Email: <a href="mailto:trister.henry@gmail.com">trister.henry@gmail.com</a>
               </p>
-              <p>
-                Phone / WhatsApp: <a href="tel:+18687686003">(868) 768 - 6003</a>
-              </p>
             </div>
           </div>
         </section>
@@ -553,8 +886,7 @@ function App() {
         <div className="container">
           <p>2026 — Trister Hosang</p>
           <p>
-            <a href="mailto:trister.henry@gmail.com">trister.henry@gmail.com</a> ·{' '}
-            <a href="tel:+18687686003">(868) 768 - 6003</a>
+            <a href="mailto:trister.henry@gmail.com">trister.henry@gmail.com</a>
           </p>
         </div>
       </footer>

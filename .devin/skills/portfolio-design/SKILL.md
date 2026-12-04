@@ -45,28 +45,42 @@ Fonts (Google Fonts `@import` at top of `index.css`):
    badge `.section-num` (the PDF's section numbers 1–5) right. `Section`
    component renders it — pass `num` + `title`.
 4. **Project cards** — `.project`, full-width rows (NOT a grid). Structure:
-   `h3` → description → `.delivered` (bold "DELIVERED" prefix) → `.palette`
-   colour bar → `.highlight-list` chips → `.media-strip`.
-5. **Media carousel** — `.media-strip` > `.media-track` (scroll-snap flex row,
-   `safe center` justified) with `.car-btn` orange arrows; `.media-item` figures
-   flex to fill the row (`flex: 1 0 180px`, max 340px), each a square
-   `.media-frame` (light `--media-bg` box, `aspect-ratio: 1`) + `.cap` caption.
-   Videos render `<video controls>` in the same frame. Missing files →
-   `.missing` placeholder showing the expected path — keep this behavior.
-6. **Colour palette bar** — `.palette` sits under the description/delivered
-   text: a `BRAND PALETTE` label (`.palette-label`, same Oswald treatment as
-   "DELIVERED") then `.palette-bars` — equal-width `.swatch-block` bars
-   (flex:1, 28px tall, 6px radius), hex kept on `title` tooltip. Never inside
-   the carousel.
+   `.project-head` (`.project-copy` with `h3` → description → `.delivered`,
+   plus optional `.desc-img` logo panel ~190px right) → `.highlight-list`
+   chips → `.media-strip`.
+5. **Media blocks** — `.media-strip` stacks two block types in order:
+   - `.media-track` — CSS-column masonry (`columns: 240px 4`) for loose
+     `media` items; `.media-frame` gets `aspect-ratio` from each image's
+     natural size (portrait stays tall, landscape stays wide, `cover` inside).
+     `Media` items accept `bg` for a custom frame background colour (PDF uses
+     brand colours behind logos: All Fours `#0e1a2b`, WebWorks `#ffc415` /
+     white, BarginBuddy `#f9a41c` / `#d3cfc8`).
+   - `.media-row` — full-width flex row of `.tile`s mimicking the PDF's
+     composite panels (height via `min(Npx, 38vw)`, or `height:0` → `.auto`
+     where tiles use `aspect` e.g. 16/9 YouTube iframes). A `Tile` is:
+     `img`/`video`/`yt` content (`fit: cover` fills, default contain),
+     `bg` colour or `bgImg` backdrop, optional `layers` — absolutely
+     positioned `%`-based overlay images (`{src,x,y,w,z}`) with drop-shadow,
+     used to composite cards/packaging on backgrounds like the PDF spreads.
+   - `.swatch` palette blocks render INSIDE the masonry after the items —
+     aspect 5/2 blocks with the hex code at the bottom (auto contrast via
+     `inkOn`), matching the PDF where palettes are part of each collage.
+   - Missing files → `.missing`/`missing-hint` placeholder with the path —
+     keep this behavior.
+6. **Row captions/notes** — `row.caption` (centered label under a row, e.g.
+   "Backlit Poster Design") and `row.note` (muted helper text).
 
 ## Content model
 
 Every project is a `Project` in a section array (`BRANDING`, `PRINT_DIGITAL`,
 `SOCIAL`, `THREE_D`, `ART`): `title`, `description`, `delivered?`,
-`highlights?[]`, `colors?[]` (hex), `media?[]` (`{src, caption, type?, poster?}`;
-`type:'video'` renders a player). Adding a project = appending one object.
+`headImage?` (logo beside the description), `highlights?[]`, `colors?[]` (hex,
+rendered as masonry swatches), `media?[]` — either loose items
+`{src, caption?, type?:'image'|'video'|'yt', bg?, poster?}` or rows
+`{type:'row', tiles: Tile[], caption?, height?, note?}`. Adding a project =
+appending one object. `yt` takes a YouTube video id (first external embeds).
 Media paths point into `public/assets/<category>/<slug>/<file>` — serve as
-`/assets/...`.
+`/assets/...`. Filenames contain spaces — URL-encode not needed, keep literal.
 
 ## Rules
 
