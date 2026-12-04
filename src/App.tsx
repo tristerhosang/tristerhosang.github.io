@@ -61,7 +61,7 @@ const BRANDING: Project[] = [
       'The curved logo typography used with the playing cards to the top of the logo design highlights the name and arena aspect of the virtual online game space. The bright yellow and red is used to represent the big energy the game is traditionally known to promote against a dark blue backdrop for high contrast.',
     media: [
       { src: '/assets/branding/all-fours-arena/primary-logo.png', caption: 'Primary logo' },
-      { src: '/assets/branding/all-fours-arena/app-screen.jpg', caption: 'App' },
+      { src: '/assets/branding/all-fours-arena/app-screen.png', caption: 'App' },
       { src: '/assets/branding/all-fours-arena/wordmark.png', caption: 'wordmark' },
     ],
     colors: ['#f2b604', '#0e1a2b', '#c62727'],
@@ -101,10 +101,19 @@ const BRANDING: Project[] = [
     delivered:
       'Designed and developed a cohesive logo and brand identity for DK Haven Ltd., reflecting a modern, sophisticated, and timeless aesthetic. Crafted visual elements to ensure a sleek and professional representation across all platforms. Collaborated to align the brand with their core values and services.',
     media: [
-      { src: '/assets/branding/dk-haven/logo.png', caption: 'Logo' },
-      { src: '/assets/branding/dk-haven/card-front.jpg', caption: 'Front' },
-      { src: '/assets/branding/dk-haven/card-back.jpg', caption: 'Back' },
-      { src: '/assets/branding/dk-haven/card-inside.jpg', caption: 'Inside' },
+      { src: '/assets/branding/dk-haven/logo.jpg', caption: 'Logo' },
+      { src: '/assets/branding/dk-haven/small-logo.jpeg', caption: 'Logo' },
+      { src: '/assets/branding/dk-haven/card-front.png', caption: 'Card — Front' },
+      { src: '/assets/branding/dk-haven/card-back.png', caption: 'Card — Back' },
+      { src: '/assets/branding/dk-haven/card-inside.jpeg', caption: 'Card — Inside' },
+      { src: '/assets/branding/dk-haven/card-inside1.jpeg', caption: 'Card — Inside' },
+      { src: '/assets/branding/dk-haven/hairpackaging-front.jpeg', caption: 'Packaging — Front' },
+      { src: '/assets/branding/dk-haven/hairpackaging-back.jpeg', caption: 'Packaging — Back' },
+      { src: '/assets/branding/dk-haven/hairpackaging-inside.jpeg', caption: 'Packaging — Inside' },
+      { src: '/assets/branding/dk-haven/top-hairpackaging-front.jpeg', caption: 'Packaging — Front' },
+      { src: '/assets/branding/dk-haven/promotion-bag.png', caption: 'Promotional merchandise' },
+      { src: '/assets/branding/dk-haven/promotion- hairdryer.png', caption: 'Promotional merchandise' },
+      { src: '/assets/branding/dk-haven/promotion-handtowel.png', caption: 'Promotional merchandise' },
     ],
     colors: ['#379d9d', '#222222', '#000000', '#ffffff'],
   },
@@ -115,9 +124,15 @@ const BRANDING: Project[] = [
     delivered:
       'Developed the logo and brand identity for The Bakery Affair, a gluten-free bakery, capturing their focus on health-conscious, inclusive baking. Designed packaging stickers and a product catalog to enhance their visual appeal and streamline customer engagement.',
     media: [
-      { src: '/assets/branding/bakery-affair/logo.png', caption: 'Logo' },
-      { src: '/assets/branding/bakery-affair/sticker.jpg', caption: 'Packaging sticker' },
-      { src: '/assets/branding/bakery-affair/catalog.jpg', caption: 'Product catalog' },
+      { src: '/assets/branding/bakery-affair/logo.jpeg', caption: 'Logo' },
+      { src: '/assets/branding/bakery-affair/Packaging-label.png', caption: 'Packaging label' },
+      { src: '/assets/branding/bakery-affair/Packaging-label1.png', caption: 'Packaging label' },
+      { src: '/assets/branding/bakery-affair/Packaging-label-bg.jpg', caption: 'Packaging label' },
+      { src: '/assets/branding/bakery-affair/business-cardfront.jpeg', caption: 'Business card — Front' },
+      { src: '/assets/branding/bakery-affair/business-cardback.jpeg', caption: 'Business card — Back' },
+      { src: '/assets/branding/bakery-affair/catalog.png', caption: 'Product catalog' },
+      { src: '/assets/branding/bakery-affair/social media post.jpeg', caption: 'Social media post' },
+      { src: '/assets/branding/bakery-affair/social media post1.jpeg', caption: 'Social media post' },
     ],
     colors: ['#d69447', '#a79e86', '#000000', '#ffffff'],
   },
@@ -130,13 +145,17 @@ const PRINT_DIGITAL: Project[] = [
       "Johnnie Walker, a globally recognized Scotch whisky brand, is synonymous with quality and sophistication. While working with A.S. Brydens, I designed promotional materials, including table tents and displays, to support the brand's marketing efforts. These designs were carefully crafted to align with Diageo's strict advertising standards, ensuring compliance and consistency in brand messaging before being distributed to the market.",
     highlights: ['3D Promotional Display Unit', 'Printed Promotional Materials', 'Client: A.S. Brydens'],
     media: [
-      { src: '/assets/print/johnnie-walker/display-1.jpg', caption: '3D Promotional Display Unit' },
-      { src: '/assets/print/johnnie-walker/display-2.jpg', caption: '3D Promotional Display Unit' },
-      { src: '/assets/print/johnnie-walker/display-3.jpg', caption: '3D Promotional Display Unit' },
-      { src: '/assets/print/johnnie-walker/display-4.jpg', caption: '3D Promotional Display Unit' },
-      { src: '/assets/print/johnnie-walker/table-tent-1.jpg', caption: 'Printed Promotional Materials' },
-      { src: '/assets/print/johnnie-walker/table-tent-2.jpg', caption: 'Printed Promotional Materials' },
-      { src: '/assets/print/johnnie-walker/table-tent-3.jpg', caption: 'Printed Promotional Materials' },
+      { src: '/assets/branding/johnnie-walker/logo-johnnie walker.jpg', caption: 'Brand' },
+      { src: '/assets/branding/johnnie-walker/display-1.jpeg', caption: '3D Promotional Display Unit' },
+      { src: '/assets/branding/johnnie-walker/display-2.jpeg', caption: '3D Promotional Display Unit' },
+      { src: '/assets/branding/johnnie-walker/display-3.jpeg', caption: '3D Promotional Display Unit' },
+      { src: '/assets/branding/johnnie-walker/display-4.jpeg', caption: '3D Promotional Display Unit' },
+      { src: '/assets/branding/johnnie-walker/Printed Promotional Material.jpeg', caption: 'Printed Promotional Materials' },
+      { src: '/assets/branding/johnnie-walker/Printed Promotional Material1.jpeg', caption: 'Printed Promotional Materials' },
+      { src: '/assets/branding/johnnie-walker/Printed Promotional Material2.jpeg', caption: 'Printed Promotional Materials' },
+      { src: '/assets/branding/johnnie-walker/table-tent-1.png', caption: 'Table tent' },
+      { src: '/assets/branding/johnnie-walker/table-tent-2.png', caption: 'Table tent' },
+      { src: '/assets/branding/johnnie-walker/table-tent-3.png', caption: 'Table tent' },
     ],
   },
   {
@@ -145,8 +164,8 @@ const PRINT_DIGITAL: Project[] = [
       'Red Bull, a leading brand of energy drinks, was one of the brands I supported by creating promotional materials for both printed and digital display menus designed for events.',
     highlights: ['Digital Screen Display Cocktail Menu', 'Printed Cocktail Menu'],
     media: [
-      { src: '/assets/print/red-bull/digital-menu.jpg', caption: 'Digital screen display cocktail menu' },
-      { src: '/assets/print/red-bull/printed-menu.jpg', caption: 'Printed cocktail menu' },
+      { src: '/assets/branding/red-bull/digital-menu.png', caption: 'Digital screen display cocktail menu' },
+      { src: '/assets/branding/red-bull/printed-menu.png', caption: 'Printed cocktail menu' },
     ],
   },
   {
@@ -158,8 +177,10 @@ const PRINT_DIGITAL: Project[] = [
       'Digital screen display menu — Hennessy with Red Bull at Club Foreign Bar',
     ],
     media: [
-      { src: '/assets/print/hennessy/backlit-poster.jpg', caption: 'Backlit poster design' },
-      { src: '/assets/print/hennessy/display-menu.jpg', caption: 'Digital screen display menu' },
+      { src: '/assets/branding/hennessy/logo-hennessy.jpeg', caption: 'Brand' },
+      { src: '/assets/branding/hennessy/backlit-poster.jpeg', caption: 'Backlit poster design' },
+      { src: '/assets/branding/hennessy/backlit-poster1.png', caption: 'Backlit poster design' },
+      { src: '/assets/branding/hennessy/digital screen display.jpeg', caption: 'Digital screen display menu' },
     ],
   },
   {
@@ -167,9 +188,10 @@ const PRINT_DIGITAL: Project[] = [
     description:
       'This collection features a yearly catalogue I designed for A.S. Brydens premium beverage department. The catalogue highlights their selection of high-end beverages, blending elegant design with clear organization to appeal to their upscale clientele.',
     media: [
-      { src: '/assets/print/brydens-catalogue/catalogue-1.jpg', caption: 'Catalogue spread' },
-      { src: '/assets/print/brydens-catalogue/catalogue-2.jpg', caption: 'Catalogue spread' },
-      { src: '/assets/print/brydens-catalogue/catalogue-3.jpg', caption: 'Catalogue spread' },
+      { src: '/assets/print/brydens-catalogue/catalogue-1.png', caption: 'Catalogue spread' },
+      { src: '/assets/print/brydens-catalogue/catalogue-2.png', caption: 'Catalogue spread' },
+      { src: '/assets/print/brydens-catalogue/catalogue-3.png', caption: 'Catalogue spread' },
+      { src: '/assets/print/brydens-catalogue/catalogue-4.png', caption: 'Catalogue spread' },
     ],
   },
 ]
@@ -180,10 +202,12 @@ const SOCIAL: Project[] = [
     description:
       'Collaborated with DK Haven hair salon and spa to create engaging social media advertisements for Facebook and Instagram. Designed promotional materials for training workshops, staff vacancies, and special events, ensuring a consistent and professional brand presence. Delivered visually appealing campaigns that resonated with their target audience.',
     media: [
-      { src: '/assets/social/dk-haven/ad-1.jpg', caption: 'Facebook / Instagram ad' },
-      { src: '/assets/social/dk-haven/ad-2.jpg', caption: 'Facebook / Instagram ad' },
-      { src: '/assets/social/dk-haven/ad-3.jpg', caption: 'Facebook / Instagram ad' },
-      { src: '/assets/social/dk-haven/ad-4.jpg', caption: 'Facebook / Instagram ad' },
+      { src: '/assets/social/social/icon DK.png', caption: 'Profile' },
+      { src: '/assets/social/social/ad-1.jpeg', caption: 'Facebook / Instagram ad' },
+      { src: '/assets/social/social/ad-2.jpeg', caption: 'Facebook / Instagram ad' },
+      { src: '/assets/social/social/ad-3.jpeg', caption: 'Facebook / Instagram ad' },
+      { src: '/assets/social/social/ad-4.jpeg', caption: 'Facebook / Instagram ad' },
+      { src: '/assets/social/social/ad-5.jpeg', caption: 'Facebook / Instagram ad' },
     ],
   },
 ]
@@ -194,6 +218,8 @@ const THREE_D: Project[] = [
     description:
       '3D models and short animations created in Blender. Each clip below can be played directly in the browser.',
     media: [
+      { src: '/assets/3d/3d/sword.JPG', caption: 'Sword' },
+      { src: '/assets/3d/3d/treasure-chests.JPG', caption: 'Treasure chests' },
       { src: '/assets/3d/sword-animation.mp4', caption: 'Sword animation', type: 'video' },
       { src: '/assets/3d/warrior-sword-animation.mp4', caption: 'Warrior walking to sword animation', type: 'video' },
       { src: '/assets/3d/treasure-chest-animation.mp4', caption: 'Treasure chest animation', type: 'video' },
@@ -204,11 +230,11 @@ const THREE_D: Project[] = [
     description:
       'This animated character and short film, developed during a project-based course, was created using Autodesk Maya and Adobe After Effects. Designed for children aged 4 to 6, it promotes daily teeth-brushing habits through engaging visuals. Two animations were developed for this project: one in 2D and the other in 3D. Both feature the same character, with the 3D version being a shorter adaptation.',
     media: [
+      { src: '/assets/3d/3d/2d-animation.JPG', caption: '2D animation' },
+      { src: '/assets/3d/3d/3d-character.JPG', caption: '3D character' },
+      { src: '/assets/3d/3d/3d-character-color.JPG', caption: '3D character with color' },
       { src: '/assets/3d/2d-animation.mp4', caption: '2D animation', type: 'video' },
       { src: '/assets/3d/3d-animation.mp4', caption: '3D animation', type: 'video' },
-      { src: '/assets/3d/2d-character.png', caption: '2D character' },
-      { src: '/assets/3d/3d-character.png', caption: '3D character' },
-      { src: '/assets/3d/3d-character-color.png', caption: '3D character with color' },
     ],
   },
 ]
@@ -220,11 +246,11 @@ const ART: Project[] = [
       'My passion for painting and creating art marks the beginning of my journey into digital art and design. Art remains a significant influence on my work, inspiring creativity and exploration.',
     highlights: ['Realism art', 'Abstract art'],
     media: [
-      { src: '/assets/art/sweet-crab.jpg', caption: 'Sweet Crab' },
-      { src: '/assets/art/fracture.jpg', caption: 'Fracture' },
-      { src: '/assets/art/celestial-prism.jpg', caption: 'Celestial Prism' },
-      { src: '/assets/art/snow-cone.jpg', caption: 'Snow Cone' },
-      { src: '/assets/art/jook.jpg', caption: 'Jook' },
+      { src: '/assets/art/fine art/sweet-crab.JPG', caption: 'Sweet Crab' },
+      { src: '/assets/art/fine art/fracture.jpg', caption: 'Fracture' },
+      { src: '/assets/art/fine art/celestial-prism.JPG', caption: 'Celestial Prism' },
+      { src: '/assets/art/fine art/snow-cone.png', caption: 'Snow Cone' },
+      { src: '/assets/art/fine art/Batteaux Bay.JPG', caption: 'Batteaux Bay' },
     ],
   },
   {
@@ -232,9 +258,10 @@ const ART: Project[] = [
     description:
       'Exploring the intricate details of the natural world through micro photography has been a rewarding creative pursuit. Many of the featured photographs capture insects and plants from my close surroundings, highlighting the beauty often overlooked in everyday life.',
     media: [
-      { src: '/assets/art/micro-1.jpg', caption: 'Micro photography' },
-      { src: '/assets/art/micro-2.jpg', caption: 'Micro photography' },
-      { src: '/assets/art/micro-3.jpg', caption: 'Micro photography' },
+      { src: '/assets/art/fine art/micro-1 (1).jpeg', caption: 'Micro photography' },
+      { src: '/assets/art/fine art/micro-2.jpeg', caption: 'Micro photography' },
+      { src: '/assets/art/fine art/micro-3.jpeg', caption: 'Micro photography' },
+      { src: '/assets/art/fine art/micro-4.jpg', caption: 'Micro photography' },
     ],
   },
 ]
