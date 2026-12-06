@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import './App.css'
 
-type Layer = { src: string; x: number; y: number; w: number; z?: number }
+type Layer = { src: string; x: number; y?: number; b?: number; w: number; z?: number }
 
 type Tile = {
   img?: string
@@ -14,6 +14,7 @@ type Tile = {
   fit?: 'cover' | 'contain'
   aspect?: number
   cap?: string
+  subcap?: string
   palette?: boolean
   stack?: Tile[]
   dir?: 'column' | 'row'
@@ -23,6 +24,7 @@ type Row = {
   type: 'row'
   tiles: Tile[]
   caption?: string
+  title?: string
   height?: number
   note?: string
 }
@@ -36,6 +38,7 @@ type Project = {
   description: string
   delivered?: string
   headImage?: string
+  headImageW?: number
   highlights?: string[]
   colors?: string[]
   media?: Media[]
@@ -121,12 +124,34 @@ const BRANDING: Project[] = [
     delivered:
       'Created a logo and brand identity that promotes the business as an innovative, modern and easy to engage web and app solutions company. The blue color is used to portray their reliable technical abilities, while the yellow and green communicate their easy to approach and willingness to help and grow the business of their clients.',
     media: [
-      { src: '/assets/branding/webworks/primary-logo.png', caption: 'Primary logo', bg: '#ffc415' },
-      { src: '/assets/branding/webworks/secondary-logo.png', caption: 'Secondary logo', bg: '#ffc415' },
-      { src: '/assets/branding/webworks/icon.png', caption: 'Icon', bg: '#ffffff' },
-      { src: '/assets/branding/webworks/wordmark.png', caption: 'wordmark', bg: '#ffffff' },
+      {
+        type: 'row',
+        height: 420,
+        tiles: [
+          {
+            stack: [
+              { img: '/assets/branding/webworks/primary-logo.png', bg: '#ffc415', cap: 'Primary logo', flex: 1.2 },
+              { img: '/assets/branding/webworks/wordmark.png', bg: '#ffffff', cap: 'wordmark', flex: 1 },
+            ],
+          },
+          { img: '/assets/branding/webworks/secondary-logo.png', bg: '#ffc415', cap: 'Secondary logo' },
+          {
+            stack: [
+              { img: '/assets/branding/webworks/icon.png', bg: '#ffffff', cap: 'Icon', flex: 1.2 },
+              {
+                flex: 1,
+                dir: 'row',
+                stack: [
+                  { bg: '#ffc415', cap: '#ffc415' },
+                  { bg: '#4374b9', cap: '#4374b9' },
+                  { bg: '#26a64a', cap: '#26a64a' },
+                ],
+              },
+            ],
+          },
+        ],
+      },
     ],
-    colors: ['#ffc415', '#4374b9', '#26a64a'],
   },
   {
     title: 'BarginBuddy',
@@ -135,12 +160,34 @@ const BRANDING: Project[] = [
     delivered:
       'Designed a logo and developed a brand identity that would encourage shoppers to share and use information with others. The design visually promotes a sense of transparency and encourages the building of a community that helps each other find the best grocery prices available.',
     media: [
-      { src: '/assets/branding/barginbuddy/primary-logo.png', caption: 'Primary logo', bg: '#f9a41c' },
-      { src: '/assets/branding/barginbuddy/secondary-logo.png', caption: 'Secondary logo', bg: '#f9a41c' },
-      { src: '/assets/branding/barginbuddy/icon.png', caption: 'Icon', bg: '#d3cfc8' },
-      { src: '/assets/branding/barginbuddy/wordmark.png', caption: 'wordmark', bg: '#d3cfc8' },
+      {
+        type: 'row',
+        height: 420,
+        tiles: [
+          {
+            stack: [
+              { img: '/assets/branding/barginbuddy/primary-logo.png', bg: '#f9a41c', cap: 'Primary logo', flex: 1.2 },
+              { img: '/assets/branding/barginbuddy/wordmark.png', bg: '#d3cfc8', cap: 'wordmark', flex: 1 },
+            ],
+          },
+          { img: '/assets/branding/barginbuddy/secondary-logo.png', bg: '#f9a41c', cap: 'Secondary logo' },
+          {
+            stack: [
+              { img: '/assets/branding/barginbuddy/icon.png', bg: '#d3cfc8', cap: 'Icon', flex: 1.2 },
+              {
+                flex: 1,
+                dir: 'row',
+                stack: [
+                  { bg: '#f9a41c', cap: '#f9a41c' },
+                  { bg: '#4a5224', cap: '#4a5224' },
+                  { bg: '#d3cfc8', cap: '#d3cfc8' },
+                ],
+              },
+            ],
+          },
+        ],
+      },
     ],
-    colors: ['#f9a41c', '#4a5224', '#d3cfc8'],
   },
   {
     title: 'DK Haven',
@@ -149,65 +196,56 @@ const BRANDING: Project[] = [
     delivered:
       'Designed and developed a cohesive logo and brand identity for DK Haven Ltd., reflecting a modern, sophisticated, and timeless aesthetic. Crafted visual elements to ensure a sleek and professional representation across all platforms. Collaborated to align the brand with their core values and services.',
     media: [
-      { src: `${DKB}/logo.jpg`, caption: 'Logo' },
       {
         type: 'row',
-        height: 320,
+        height: 400,
         tiles: [
+          { img: `${DKB}/logo.jpg`, bg: '#000000', cap: 'Logo' },
           {
             bgImg: `${DKB}/dk-haven-background.jpg`,
             layers: [
-              { src: `${DKB}/businesscard-front.png`, x: 16, y: 12, w: 40, z: 1 },
-              { src: `${DKB}/businesscard-back.png`, x: 44, y: 38, w: 40, z: 2 },
+              { src: `${DKB}/businesscard-front.png`, x: 15, y: 10, w: 70, z: 1 },
+              { src: `${DKB}/businesscard-back.png`, x: 15, y: 56, w: 70, z: 1 },
+            ],
+          },
+          {
+            stack: [
+              { bg: '#000000', cap: '#FFFFFF' },
+              { bg: '#ffffff', cap: '#000000' },
+              { bg: '#222222', cap: '#222222' },
+              { bg: '#379d9d', cap: '#379D9D' },
             ],
           },
         ],
       },
       {
         type: 'row',
-        height: 300,
+        height: 400,
         tiles: [
           {
             bgImg: `${DKB}/dk-haven-background.jpg`,
             layers: [
-              { src: `${DKB}/giftcard-frontside.jpeg`, x: 14, y: 16, w: 42, z: 1 },
-              { src: `${DKB}/giftcard-backside.jpeg`, x: 44, y: 30, w: 42, z: 2 },
+              { src: `${DKB}/giftcard-frontside.jpeg`, x: 22, y: 10, w: 30, z: 1 },
+              { src: `${DKB}/giftcard-backside.jpeg`, x: 48, y: 34, w: 30, z: 2 },
             ],
           },
         ],
       },
       {
         type: 'row',
-        height: 300,
+        height: 400,
         tiles: [
           {
             bgImg: `${DKB}/dk-haven-background.jpg`,
             layers: [
-              { src: `${DKB}/promotion-bag.png`, x: 8, y: 18, w: 30, z: 1 },
-              { src: `${DKB}/promotion- hairdryer.png`, x: 36, y: 14, w: 30, z: 2 },
-              { src: `${DKB}/promotion-handtowel.png`, x: 64, y: 20, w: 28, z: 1 },
-            ],
-          },
-        ],
-      },
-      {
-        type: 'row',
-        height: 360,
-        tiles: [
-          {
-            bgImg: `${DKB}/dk-haven-background.jpg`,
-            layers: [
-              { src: `${DKB}/hairpackaging-front.jpeg`, x: 4, y: 30, w: 24, z: 1 },
-              { src: `${DKB}/hair.png`, x: 11, y: 40, w: 15, z: 2 },
-              { src: `${DKB}/top-hairpackaging-front.jpeg`, x: 9, y: 6, w: 18, z: 3 },
-              { src: `${DKB}/hairpackaging-back.jpeg`, x: 38, y: 18, w: 27, z: 1 },
-              { src: `${DKB}/hairpackaging-inside.jpeg`, x: 67, y: 18, w: 27, z: 1 },
+              { src: `${DKB}/promotion-bag.png`, x: 14, y: 8, w: 24, z: 1 },
+              { src: `${DKB}/promotion- hairdryer.png`, x: 40, y: 14, w: 24, z: 2 },
+              { src: `${DKB}/promotion-handtowel.png`, x: 66, y: 18, w: 22, z: 1 },
             ],
           },
         ],
       },
     ],
-    colors: ['#379d9d', '#222222', '#000000', '#ffffff'],
   },
   {
     title: 'The Bakery Affair',
@@ -220,36 +258,43 @@ const BRANDING: Project[] = [
         type: 'row',
         height: 320,
         tiles: [
+          { flex: 1, img: `${BAK}/logo.jpeg`, bg: '#ffffff' },
           {
             flex: 2.2,
-            bg: '#d69447',
+            bgImg: `${BAK}/Packaging-label-bg.jpg`,
             layers: [
-              { src: `${BAK}/business-cardfront.jpeg`, x: 14, y: 18, w: 36, z: 1 },
-              { src: `${BAK}/business-cardback.jpeg`, x: 52, y: 30, w: 36, z: 2 },
+              { src: `${BAK}/business-cardfront.jpeg`, x: 28, y: 20, w: 18, z: 1 },
+              { src: `${BAK}/business-cardback.jpeg`, x: 54, y: 20, w: 18, z: 1 },
             ],
           },
-          { flex: 1, img: `${BAK}/logo.jpeg`, bg: '#ffffff' },
         ],
       },
       {
         type: 'row',
-        height: 280,
-        tiles: [
-          { bgImg: `${BAK}/Packaging-label-bg.jpg`, img: `${BAK}/Packaging-label.png` },
-          { bgImg: `${BAK}/Packaging-label-bg.jpg`, img: `${BAK}/Packaging-label1.png` },
-          { bg: '#d69447', img: `${BAK}/catalog.png` },
-        ],
-      },
-      {
-        type: 'row',
-        height: 380,
+        height: 300,
         tiles: [
           {
-            fit: 'cover',
-            bgImg: `${BAK}/social media post1.jpeg`,
-            layers: [{ src: `${BAK}/social media post1 image.png`, x: 14, y: 52, w: 30, z: 2 }],
+            bgImg: `${BAK}/Packaging-label-bg.jpg`,
+            layers: [
+              { src: `${BAK}/Packaging-label.png`, x: 22, b: 18, w: 22, z: 1 },
+              { src: `${BAK}/Packaging-label1.png`, x: 54, b: 18, w: 22, z: 1 },
+            ],
           },
-          { fit: 'cover', img: `${BAK}/social media post.jpeg` },
+          {
+            bg: '#d69447',
+            layers: [{ src: `${BAK}/catalog.png`, x: 9, y: 10, w: 82, z: 1 }],
+          },
+        ],
+      },
+      {
+        type: 'row',
+        height: 400,
+        tiles: [
+          { img: `${BAK}/social media post.jpeg`, fit: 'cover' },
+          {
+            bgImg: `${BAK}/social media post1.jpeg`,
+            layers: [{ src: `${BAK}/social media post1 image.png`, x: 34, y: 48, w: 56, z: 2 }],
+          },
         ],
       },
     ],
@@ -262,12 +307,12 @@ const PRINT_DIGITAL: Project[] = [
     title: 'Johnnie Walker',
     description:
       "Johnnie Walker, a globally recognized Scotch whisky brand, is synonymous with quality and sophistication. While working with A.S. Brydens, I designed promotional materials, including table tents and displays, to support the brand's marketing efforts. These designs were carefully crafted to align with Diageo's strict advertising standards, ensuring compliance and consistency in brand messaging before being distributed to the market.",
-    headImage: `${JW}/logo-johnnie walker.jpg`,
-    highlights: ['3D Promotional Display Unit', 'Printed Promotional Materials', 'Client: A.S. Brydens'],
+    headImage: `${JW}/logo-johnnie walker-cropped.png`,
+    headImageW: 150,
     media: [
       {
         type: 'row',
-        height: 240,
+        height: 320,
         tiles: [
           { img: `${JW}/display-1.jpeg`, fit: 'cover' },
           { img: `${JW}/display-2.jpeg`, fit: 'cover' },
@@ -277,8 +322,8 @@ const PRINT_DIGITAL: Project[] = [
       },
       {
         type: 'row',
-        caption: 'Printed Promotional Materials',
-        height: 260,
+        title: 'Printed Promotional Materials',
+        height: 280,
         tiles: [
           { img: `${JW}/table-tent-1.png`, bg: GRAY },
           { img: `${JW}/table-tent-2.png`, bg: GRAY },
@@ -287,11 +332,11 @@ const PRINT_DIGITAL: Project[] = [
       },
       {
         type: 'row',
-        height: 260,
+        height: 280,
         tiles: [
-          { img: `${JW}/Printed Promotional Material.jpeg`, bg: GRAY, fit: 'cover' },
-          { img: `${JW}/Printed Promotional Material1.jpeg`, bg: GRAY, fit: 'cover' },
-          { img: `${JW}/Printed Promotional Material2.jpeg`, bg: GRAY, fit: 'cover' },
+          { img: `${JW}/Printed Promotional Material.jpeg`, bg: GRAY },
+          { img: `${JW}/Printed Promotional Material1.jpeg`, bg: GRAY },
+          { img: `${JW}/Printed Promotional Material2.jpeg`, bg: GRAY },
         ],
       },
     ],
@@ -300,15 +345,24 @@ const PRINT_DIGITAL: Project[] = [
     title: 'Red Bull',
     description:
       'Red Bull, a leading brand of energy drinks, was one of the brands I supported by creating promotional materials for both printed and digital display menus designed for events.',
-    headImage: '/assets/branding/red-bull/redbull.png',
-    highlights: ['Digital Screen Display Cocktail Menu', 'Printed Cocktail Menu'],
+    headImage: '/assets/branding/red-bull/redbull-cropped.png',
     media: [
       {
         type: 'row',
-        height: 300,
+        height: 370,
         tiles: [
-          { img: '/assets/branding/red-bull/printed-menu.png' },
-          { img: '/assets/branding/red-bull/digital-menu.png', fit: 'cover', flex: 1.6 },
+          {
+            img: '/assets/branding/red-bull/printed-menu.png',
+            flex: 0.85,
+            bg: '#f2f2f2',
+            subcap: 'Printed Cocktail Menu',
+          },
+          {
+            img: '/assets/branding/red-bull/digital-menu.png',
+            flex: 2.15,
+            bg: '#f2f2f2',
+            subcap: 'Digital Screen Display Cocktail Menu',
+          },
         ],
       },
     ],
@@ -318,25 +372,26 @@ const PRINT_DIGITAL: Project[] = [
     description:
       'Hennessy, a renowned cognac brand, was among the brands I supported by creating promotional materials, including printed and digital display menus, promoted with other brands for event marketing efforts.',
     headImage: '/assets/branding/hennessy/logo-hennessy.jpeg',
-    highlights: [
-      'Backlit poster design — Baileys & Hennessy at Soka in Moka',
-      'Digital screen display menu — Hennessy with Red Bull at Club Foreign Bar',
-    ],
     media: [
       {
         type: 'row',
-        caption: 'Backlit Poster Design',
-        height: 300,
+        caption: 'BACKLIT POSTER DESIGN -  For A.S.Brydens at a Soka in Moka Event.',
+        height: 320,
         tiles: [
-          { img: '/assets/branding/hennessy/backlit-poster.jpeg', fit: 'cover' },
-          { img: '/assets/branding/hennessy/backlit-poster1.png', fit: 'cover' },
+          {
+            bg: '#f0f0f0',
+            layers: [
+              { src: '/assets/branding/hennessy/backlit-poster.jpeg', x: 12, y: 6, w: 30, z: 1 },
+              { src: '/assets/branding/hennessy/backlit-poster1.png', x: 58, y: 7, w: 28, z: 1 },
+            ],
+          },
         ],
       },
       {
         type: 'row',
-        caption: 'Digital Screen Display Menu',
-        height: 360,
-        tiles: [{ img: '/assets/branding/hennessy/digital screen display.jpeg', fit: 'cover' }],
+        caption: 'DIGITAL SCREEN DISPLAY MENU -  Promoting Hennessy with  Red Bull for A.S.Brydens at Club Foreign Bar',
+        height: 0,
+        tiles: [{ img: '/assets/branding/hennessy/digital screen display.jpeg', fit: 'cover', aspect: 1.5 }],
       },
     ],
   },
@@ -348,15 +403,15 @@ const PRINT_DIGITAL: Project[] = [
     media: [
       {
         type: 'row',
-        height: 400,
+        height: 520,
         tiles: [
           {
-            bg: GRAY,
+            bg: '#d3d3d3',
             layers: [
-              { src: '/assets/print/brydens-catalogue/catalogue-1.png', x: 4, y: 10, w: 44, z: 1 },
-              { src: '/assets/print/brydens-catalogue/catalogue-2.png', x: 50, y: 16, w: 46, z: 2 },
-              { src: '/assets/print/brydens-catalogue/catalogue-3.png', x: 8, y: 55, w: 40, z: 1 },
-              { src: '/assets/print/brydens-catalogue/catalogue-4.png', x: 52, y: 52, w: 44, z: 2 },
+              { src: '/assets/print/brydens-catalogue/catalogue-1.png', x: 5, y: 8, w: 46, z: 1 },
+              { src: '/assets/print/brydens-catalogue/catalogue-2.png', x: 29, y: 2, w: 55, z: 2 },
+              { src: '/assets/print/brydens-catalogue/catalogue-3.png', x: 7, y: 44, w: 44, z: 3 },
+              { src: '/assets/print/brydens-catalogue/catalogue-4.png', x: 32, y: 34, w: 54, z: 4 },
             ],
           },
         ],
@@ -369,16 +424,17 @@ const SOCIAL: Project[] = [
   {
     title: 'All Fours Arena',
     description:
-      'For the ALL FOURS ARENA online platform game, short video advertisements, carousel and ads for facebook and instagram were created to encourage sign ups, game play and promote some of the games features. One of the videos present below highlights the games responsive feature on different devices and the other promotes the ability to invite friends to your game table for one on one game play.',
-    headImage: '/assets/branding/all-fours-arena/primary-logo.png',
+      'For the ALL FOURS ARENA online platform game, short video advertisements, carousel and ads for Facebook and Instagram were created to encourage sign ups, gameplay and promote some of the game\'s features. One of the videos presented below highlights the game\'s responsive feature on different devices, and the other promotes the ability to invite friends to your game table for some competitive gameplay.',
+    headImage: '/assets/branding/all-fours-arena/primary-logo-cropped.png',
+    headImageW: 110,
     media: [
       {
         type: 'row',
-        height: 320,
+        height: 0,
         tiles: [
-          { video: '/assets/social/social/Anyscreen - promo1_1.mp4' },
-          { video: '/assets/social/social/invite friends promo.mp4' },
-          { img: '/assets/social/social/leaderboard.png', bg: '#0e1a2b' },
+          { video: '/assets/social/social/Anyscreen - promo1_1.mp4', bg: '#0e1a2b', aspect: 9 / 16 },
+          { video: '/assets/social/social/invite friends promo.mp4', bg: '#0e1a2b', aspect: 9 / 16 },
+          { img: '/assets/social/social/leaderboard.png', bg: '#0e1a2b', aspect: 9 / 16 },
         ],
       },
       {
@@ -573,7 +629,7 @@ function TileBox({ t, paletteColors }: { t: Tile; paletteColors?: string[] }) {
   const style: CSSProperties = {
     flex: t.flex ?? 1,
     backgroundColor: t.bg,
-    backgroundImage: t.bgImg ? `url(${t.bgImg})` : undefined,
+    backgroundImage: t.bgImg ? `url("${t.bgImg}")` : undefined,
     aspectRatio: t.aspect ? `${t.aspect}` : undefined,
   }
   if (t.palette && paletteColors?.length) {
@@ -634,11 +690,26 @@ function TileBox({ t, paletteColors }: { t: Tile; paletteColors?: string[] }) {
           alt=""
           loading="lazy"
           className="tile-layer"
-          style={{ left: `${l.x}%`, top: `${l.y}%`, width: `${l.w}%`, zIndex: l.z ?? 1 }}
+          style={{
+            left: `${l.x}%`,
+            top: l.y !== undefined ? `${l.y}%` : undefined,
+            bottom: l.b !== undefined ? `${l.b}%` : undefined,
+            width: `${l.w}%`,
+            zIndex: l.z ?? 1,
+          }}
         />
       ))}
       {t.cap && (
-        <span className={`tile-cap${t.cap.startsWith('#') ? ' hex' : ''}`}>{t.cap}</span>
+        <span
+          className={`tile-cap${t.cap.startsWith('#') ? ' hex' : ''}`}
+          style={
+            t.cap.startsWith('#')
+              ? { color: inkOn(t.cap), textShadow: 'none' }
+              : undefined
+          }
+        >
+          {t.cap}
+        </span>
       )}
     </div>
   )
@@ -647,13 +718,21 @@ function TileBox({ t, paletteColors }: { t: Tile; paletteColors?: string[] }) {
 function MediaRow({ row, paletteColors }: { row: Row; paletteColors?: string[] }) {
   return (
     <div className="media-row-wrap">
+      {row.title && <p className="row-title">{row.title}</p>}
       <div
         className={`media-row${row.height === 0 ? ' auto' : ''}`}
         style={{ height: row.height ? `min(${row.height}px, 38vw)` : undefined }}
       >
-        {row.tiles.map((t, i) => (
-          <TileBox key={i} t={t} paletteColors={paletteColors} />
-        ))}
+        {row.tiles.map((t, i) =>
+          t.subcap ? (
+            <div className="tile-col" key={i} style={{ flex: t.flex ?? 1 }}>
+              <TileBox t={{ ...t, flex: 1 }} paletteColors={paletteColors} />
+              <span className="tile-sub">{t.subcap}</span>
+            </div>
+          ) : (
+            <TileBox key={i} t={t} paletteColors={paletteColors} />
+          ),
+        )}
       </div>
       {row.caption && <p className="row-cap">{row.caption}</p>}
       {row.note && <p className="media-note">{row.note}</p>}
@@ -728,6 +807,11 @@ function ProjectCard({ p }: { p: Project }) {
   return (
     <article className="project">
       <div className="project-head">
+        {p.headImage && (
+          <div className="desc-img" style={p.headImageW ? { flexBasis: p.headImageW } : undefined}>
+            <img src={p.headImage} alt={`${p.title} logo`} />
+          </div>
+        )}
         <div className="project-copy">
           <h3>{p.title}</h3>
           <p>{p.description}</p>
@@ -737,11 +821,6 @@ function ProjectCard({ p }: { p: Project }) {
             </p>
           )}
         </div>
-        {p.headImage && (
-          <div className="desc-img">
-            <img src={p.headImage} alt={`${p.title} logo`} />
-          </div>
-        )}
       </div>
       {p.highlights && p.highlights.length > 0 && (
         <ul className="highlight-list">
