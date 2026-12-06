@@ -8,7 +8,15 @@ import {
 } from 'react'
 import './App.css'
 
-type Layer = { src: string; x: number; y?: number; b?: number; w: number; z?: number }
+type Layer = {
+  src: string
+  x: number
+  y?: number
+  b?: number
+  w: number
+  z?: number
+  lbcap?: string
+}
 
 type Tile = {
   img?: string
@@ -21,6 +29,7 @@ type Tile = {
   fit?: 'cover' | 'contain'
   aspect?: number
   cap?: string
+  lbcap?: string
   subcap?: string
   palette?: boolean
   stack?: Tile[]
@@ -46,6 +55,7 @@ type Project = {
   delivered?: string
   headImage?: string
   headImageW?: number
+  noHeadGallery?: boolean
   highlights?: string[]
   colors?: string[]
   media?: Media[]
@@ -103,12 +113,12 @@ const BRANDING: Project[] = [
         type: 'row',
         height: 430,
         tiles: [
-          { img: '/assets/branding/all-fours-arena/primary-logo.png', bg: '#0e1a2b', cap: 'Primary logo' },
-          { img: '/assets/branding/all-fours-arena/app-screen.png', bg: '#0e1a2b', cap: 'App' },
+          { img: '/assets/branding/all-fours-arena/primary-logo.png', bg: '#0e1a2b', lbcap: 'Primary logo' },
+          { img: '/assets/branding/all-fours-arena/app-screen.png', bg: '#0e1a2b', lbcap: 'App UI Layout' },
           {
             flex: 1.3,
             stack: [
-              { img: '/assets/branding/all-fours-arena/wordmark.png', bg: '#0e1a2b', cap: 'wordmark', flex: 1 },
+              { img: '/assets/branding/all-fours-arena/wordmark.png', bg: '#0e1a2b', lbcap: 'wordmark', flex: 1 },
               {
                 flex: 1,
                 dir: 'row',
@@ -137,14 +147,14 @@ const BRANDING: Project[] = [
         tiles: [
           {
             stack: [
-              { img: '/assets/branding/webworks/primary-logo.png', bg: '#ffc415', cap: 'Primary logo', flex: 1.2 },
-              { img: '/assets/branding/webworks/wordmark.png', bg: '#ffffff', cap: 'wordmark', flex: 1 },
+              { img: '/assets/branding/webworks/primary-logo.png', bg: '#ffc415', lbcap: 'Primary logo', flex: 1.2 },
+              { img: '/assets/branding/webworks/wordmark.png', bg: '#ffffff', lbcap: 'wordmark', flex: 1 },
             ],
           },
-          { img: '/assets/branding/webworks/secondary-logo.png', bg: '#ffc415', cap: 'Secondary logo' },
+          { img: '/assets/branding/webworks/secondary-logo.png', bg: '#ffc415', lbcap: 'Secondary logo' },
           {
             stack: [
-              { img: '/assets/branding/webworks/icon.png', bg: '#ffffff', cap: 'Icon', flex: 1.2 },
+              { img: '/assets/branding/webworks/icon.png', bg: '#ffffff', lbcap: 'Icon', flex: 1.2 },
               {
                 flex: 1,
                 dir: 'row',
@@ -173,14 +183,14 @@ const BRANDING: Project[] = [
         tiles: [
           {
             stack: [
-              { img: '/assets/branding/barginbuddy/primary-logo.png', bg: '#f9a41c', cap: 'Primary logo', flex: 1.2 },
-              { img: '/assets/branding/barginbuddy/wordmark.png', bg: '#d3cfc8', cap: 'wordmark', flex: 1 },
+              { img: '/assets/branding/barginbuddy/primary-logo.png', bg: '#f9a41c', lbcap: 'Primary logo', flex: 1.2 },
+              { img: '/assets/branding/barginbuddy/wordmark.png', bg: '#d3cfc8', lbcap: 'wordmark', flex: 1 },
             ],
           },
-          { img: '/assets/branding/barginbuddy/secondary-logo.png', bg: '#f9a41c', cap: 'Secondary logo' },
+          { img: '/assets/branding/barginbuddy/secondary-logo.png', bg: '#f9a41c', lbcap: 'Secondary logo' },
           {
             stack: [
-              { img: '/assets/branding/barginbuddy/icon.png', bg: '#d3cfc8', cap: 'Icon', flex: 1.2 },
+              { img: '/assets/branding/barginbuddy/icon.png', bg: '#d3cfc8', lbcap: 'Icon', flex: 1.2 },
               {
                 flex: 1,
                 dir: 'row',
@@ -207,14 +217,8 @@ const BRANDING: Project[] = [
         type: 'row',
         height: 400,
         tiles: [
-          { img: `${DKB}/logo.jpg`, bg: '#000000', cap: 'Logo' },
-          {
-            bgImg: `${DKB}/dk-haven-background.jpg`,
-            layers: [
-              { src: `${DKB}/businesscard-front.png`, x: 15, y: 10, w: 70, z: 1 },
-              { src: `${DKB}/businesscard-back.png`, x: 15, y: 56, w: 70, z: 1 },
-            ],
-          },
+          { img: `${DKB}/DKhaven-logo template -01.png`, bg: '#000000' },
+          { img: `${DKB}/Businesscards.png`, fit: 'cover' },
           {
             stack: [
               { bg: '#000000', cap: '#FFFFFF' },
@@ -232,23 +236,35 @@ const BRANDING: Project[] = [
           {
             bgImg: `${DKB}/dk-haven-background.jpg`,
             layers: [
-              { src: `${DKB}/giftcard-frontside.jpeg`, x: 22, y: 10, w: 30, z: 1 },
-              { src: `${DKB}/giftcard-backside.jpeg`, x: 48, y: 34, w: 30, z: 2 },
+              {
+                src: `${DKB}/GC-front.jpg`,
+                x: 22,
+                y: 10,
+                w: 30,
+                z: 1,
+                lbcap: 'Gift Certificate Front Design',
+              },
+              {
+                src: `${DKB}/GC-back.jpg`,
+                x: 48,
+                y: 34,
+                w: 30,
+                z: 2,
+                lbcap: 'Gift Certificate Back Design',
+              },
             ],
           },
         ],
       },
       {
         type: 'row',
-        height: 400,
+        height: 0,
         tiles: [
           {
-            bgImg: `${DKB}/dk-haven-background.jpg`,
-            layers: [
-              { src: `${DKB}/promotion-bag.png`, x: 14, y: 8, w: 24, z: 1 },
-              { src: `${DKB}/promotion- hairdryer.png`, x: 40, y: 14, w: 24, z: 2 },
-              { src: `${DKB}/promotion-handtowel.png`, x: 66, y: 18, w: 22, z: 1 },
-            ],
+            img: `${DKB}/DKpromotion items.png`,
+            fit: 'cover',
+            aspect: 4 / 3,
+            lbcap: 'Promotional Items',
           },
         ],
       },
@@ -266,27 +282,14 @@ const BRANDING: Project[] = [
         height: 320,
         tiles: [
           { flex: 1, img: `${BAK}/logo.jpeg`, bg: '#ffffff' },
-          {
-            flex: 2.2,
-            bgImg: `${BAK}/Packaging-label-bg.jpg`,
-            layers: [
-              { src: `${BAK}/business-cardfront.jpeg`, x: 28, y: 20, w: 18, z: 1 },
-              { src: `${BAK}/business-cardback.jpeg`, x: 54, y: 20, w: 18, z: 1 },
-            ],
-          },
+          { flex: 2.2, img: `${BAK}/BAbus-card.png`, fit: 'cover' },
         ],
       },
       {
         type: 'row',
         height: 300,
         tiles: [
-          {
-            bgImg: `${BAK}/Packaging-label-bg.jpg`,
-            layers: [
-              { src: `${BAK}/Packaging-label.png`, x: 22, b: 18, w: 22, z: 1 },
-              { src: `${BAK}/Packaging-label1.png`, x: 54, b: 18, w: 22, z: 1 },
-            ],
-          },
+          { img: `${BAK}/BAproduct pkg-cropped.png`, bg: '#ffffff' },
           {
             bg: '#d69447',
             layers: [{ src: `${BAK}/catalog.png`, x: 9, y: 10, w: 82, z: 1 }],
@@ -298,10 +301,7 @@ const BRANDING: Project[] = [
         height: 400,
         tiles: [
           { img: `${BAK}/social media post.jpeg`, fit: 'cover' },
-          {
-            bgImg: `${BAK}/social media post1.jpeg`,
-            layers: [{ src: `${BAK}/social media post1 image.png`, x: 34, y: 48, w: 56, z: 2 }],
-          },
+          { img: `${BAK}/sweet treat.png`, fit: 'cover' },
         ],
       },
     ],
@@ -316,6 +316,7 @@ const PRINT_DIGITAL: Project[] = [
       "Johnnie Walker, a globally recognized Scotch whisky brand, is synonymous with quality and sophistication. While working with A.S. Brydens, I designed promotional materials, including table tents and displays, to support the brand's marketing efforts. These designs were carefully crafted to align with Diageo's strict advertising standards, ensuring compliance and consistency in brand messaging before being distributed to the market.",
     headImage: `${JW}/logo-johnnie walker-cropped.png`,
     headImageW: 150,
+    noHeadGallery: true,
     media: [
       {
         type: 'row',
@@ -353,6 +354,7 @@ const PRINT_DIGITAL: Project[] = [
     description:
       'Red Bull, a leading brand of energy drinks, was one of the brands I supported by creating promotional materials for both printed and digital display menus designed for events.',
     headImage: '/assets/branding/red-bull/redbull-cropped.png',
+    noHeadGallery: true,
     media: [
       {
         type: 'row',
@@ -361,13 +363,13 @@ const PRINT_DIGITAL: Project[] = [
           {
             img: '/assets/branding/red-bull/printed-menu.png',
             flex: 0.85,
-            bg: '#f2f2f2',
+            bg: GRAY,
             subcap: 'Printed Cocktail Menu',
           },
           {
             img: '/assets/branding/red-bull/digital-menu.png',
             flex: 2.15,
-            bg: '#f2f2f2',
+            bg: GRAY,
             subcap: 'Digital Screen Display Cocktail Menu',
           },
         ],
@@ -379,6 +381,7 @@ const PRINT_DIGITAL: Project[] = [
     description:
       'Hennessy, a renowned cognac brand, was among the brands I supported by creating promotional materials, including printed and digital display menus, promoted with other brands for event marketing efforts.',
     headImage: '/assets/branding/hennessy/logo-hennessy.jpeg',
+    noHeadGallery: true,
     media: [
       {
         type: 'row',
@@ -407,6 +410,7 @@ const PRINT_DIGITAL: Project[] = [
     description:
       'This collection features a yearly catalogue I designed for A.S. Brydens premium beverage department. The catalogue highlights their selection of high-end beverages, blending elegant design with clear organization to appeal to their upscale clientele.',
     headImage: '/assets/print/brydens-catalogue/brydens logo.JPG',
+    noHeadGallery: true,
     media: [
       {
         type: 'row',
@@ -434,6 +438,7 @@ const SOCIAL: Project[] = [
       'For the ALL FOURS ARENA online platform game, short video advertisements, carousel and ads for Facebook and Instagram were created to encourage sign ups, gameplay and promote some of the game\'s features. One of the videos presented below highlights the game\'s responsive feature on different devices, and the other promotes the ability to invite friends to your game table for some competitive gameplay.',
     headImage: '/assets/branding/all-fours-arena/primary-logo-cropped.png',
     headImageW: 110,
+    noHeadGallery: true,
     media: [
       {
         type: 'row',
@@ -462,6 +467,7 @@ const SOCIAL: Project[] = [
     description:
       'Collaborated with DK Haven hair salon and spa to create engaging social media advertisements for Facebook and Instagram. Designed promotional materials for training workshops and special events, ensuring a consistent and professional brand presence. Delivered visually appealing campaigns that resonated with their target audience.',
     headImage: '/assets/social/social/icon DK.png',
+    noHeadGallery: true,
     media: [
       {
         type: 'row',
@@ -526,7 +532,6 @@ const ART: Project[] = [
     title: 'Fine Art',
     description:
       'My passion for painting and creating art marks the beginning of my journey into digital art and design. Art remains a significant influence on my work, inspiring creativity and exploration.',
-    highlights: ['Realism art', 'Abstract art'],
     media: [
       {
         type: 'row',
@@ -574,15 +579,47 @@ const ART: Project[] = [
   },
 ]
 
-type Lightbox = { kind: 'img' | 'video'; src: string }
+type Lightbox = { kind: 'img' | 'video'; src: string; caption?: string }
+type LightboxState = { items: Lightbox[]; index: number }
 
-const LightboxCtx = createContext<(lb: Lightbox) => void>(() => {})
+const LightboxCtx = createContext<(item: Lightbox, gallery?: Lightbox[]) => void>(
+  () => {},
+)
+const GalleryCtx = createContext<Lightbox[]>([])
 
-function LightboxView({ lb, onClose }: { lb: Lightbox | null; onClose: () => void }) {
+function galleryOf(p: Project): Lightbox[] {
+  const items: Lightbox[] = []
+  if (p.headImage && !p.noHeadGallery)
+    items.push({ kind: 'img', src: p.headImage, caption: p.title })
+  const walk = (t: Tile) => {
+    if (t.video) items.push({ kind: 'video', src: t.video, caption: t.lbcap })
+    else if (t.img) items.push({ kind: 'img', src: t.img, caption: t.lbcap })
+    t.layers?.forEach((l) => items.push({ kind: 'img', src: l.src, caption: l.lbcap }))
+    t.stack?.forEach(walk)
+  }
+  for (const m of p.media ?? []) {
+    if ('tiles' in m) m.tiles.forEach(walk)
+    else if (m.type !== 'yt')
+      items.push({ kind: m.type === 'video' ? 'video' : 'img', src: m.src, caption: m.caption })
+  }
+  return items
+}
+
+function LightboxView({
+  lb,
+  onClose,
+  onNav,
+}: {
+  lb: LightboxState | null
+  onClose: () => void
+  onNav: (dir: number) => void
+}) {
   useEffect(() => {
     if (!lb) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
+      if (e.key === 'ArrowLeft') onNav(-1)
+      if (e.key === 'ArrowRight') onNav(1)
     }
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
@@ -590,24 +627,52 @@ function LightboxView({ lb, onClose }: { lb: Lightbox | null; onClose: () => voi
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
     }
-  }, [lb, onClose])
+  }, [lb, onClose, onNav])
   if (!lb) return null
+  const it = lb.items[lb.index]
+  const many = lb.items.length > 1
   return (
     <div className="lb" onClick={onClose} role="dialog" aria-modal="true">
       <button className="lb-x" onClick={onClose} aria-label="Close">
         ×
       </button>
-      {lb.kind === 'video' ? (
-        <video
-          src={lb.src}
-          controls
-          autoPlay
-          className="lb-media"
-          onClick={(e) => e.stopPropagation()}
-        />
-      ) : (
-        <img src={lb.src} alt="" className="lb-media" onClick={(e) => e.stopPropagation()} />
+      {many && (
+        <>
+          <button
+            className="lb-nav lb-prev"
+            aria-label="Previous"
+            onClick={(e) => {
+              e.stopPropagation()
+              onNav(-1)
+            }}
+          >
+            ‹
+          </button>
+          <button
+            className="lb-nav lb-next"
+            aria-label="Next"
+            onClick={(e) => {
+              e.stopPropagation()
+              onNav(1)
+            }}
+          >
+            ›
+          </button>
+        </>
       )}
+      <figure key={it.src} className="lb-fig" onClick={(e) => e.stopPropagation()}>
+        {it.kind === 'video' ? (
+          <video src={it.src} controls autoPlay className="lb-media" />
+        ) : (
+          <img src={it.src} alt="" className="lb-media" />
+        )}
+        {(it.caption || many) && (
+          <figcaption className="lb-cap">
+            {it.caption}
+            {many && <span className="lb-count">{`${lb.index + 1} / ${lb.items.length}`}</span>}
+          </figcaption>
+        )}
+      </figure>
     </div>
   )
 }
@@ -624,6 +689,7 @@ function MediaItem({ item }: { item: Exclude<Media, Row> }) {
   const [failed, setFailed] = useState(false)
   const [ratio, setRatio] = useState<number>()
   const open = useContext(LightboxCtx)
+  const gallery = useContext(GalleryCtx)
   const canOpen = !failed && item.type !== 'yt'
   return (
     <figure className="media-item">
@@ -635,7 +701,15 @@ function MediaItem({ item }: { item: Exclude<Media, Row> }) {
         }}
         onClick={
           canOpen
-            ? () => open({ kind: item.type === 'video' ? 'video' : 'img', src: item.src })
+            ? () =>
+                open(
+                  {
+                    kind: item.type === 'video' ? 'video' : 'img',
+                    src: item.src,
+                    caption: item.caption,
+                  },
+                  gallery,
+                )
             : undefined
         }
       >
@@ -708,16 +782,17 @@ function TileBox({ t, paletteColors }: { t: Tile; paletteColors?: string[] }) {
     )
   }
   const open = useContext(LightboxCtx)
+  const gallery = useContext(GalleryCtx)
   const payload = t.video
-    ? ({ kind: 'video', src: t.video } as Lightbox)
+    ? ({ kind: 'video', src: t.video, caption: t.lbcap } as Lightbox)
     : t.img
-      ? ({ kind: 'img', src: t.img } as Lightbox)
+      ? ({ kind: 'img', src: t.img, caption: t.lbcap } as Lightbox)
       : null
   return (
     <div
       className={`tile${payload ? ' clickable' : ''}`}
       style={style}
-      onClick={payload ? () => open(payload) : undefined}
+      onClick={payload ? () => open(payload, gallery) : undefined}
     >
       {t.yt ? (
         <iframe
@@ -754,7 +829,7 @@ function TileBox({ t, paletteColors }: { t: Tile; paletteColors?: string[] }) {
           className="tile-layer clickable"
           onClick={(e) => {
             e.stopPropagation()
-            open({ kind: 'img', src: l.src })
+            open({ kind: 'img', src: l.src, caption: l.lbcap }, gallery)
           }}
           style={{
             left: `${l.x}%`,
@@ -871,15 +946,19 @@ function Section({
 
 function ProjectCard({ p }: { p: Project }) {
   const open = useContext(LightboxCtx)
+  const gallery = galleryOf(p)
   return (
-    <article className="project">
-      <div className="project-head">
-        {p.headImage && (
-          <div
-            className="desc-img clickable"
-            style={p.headImageW ? { flexBasis: p.headImageW } : undefined}
-            onClick={() => open({ kind: 'img', src: p.headImage! })}
-          >
+    <GalleryCtx.Provider value={gallery}>
+      <article className="project">
+        <div className="project-head">
+          {p.headImage && (
+            <div
+              className="desc-img clickable"
+              style={p.headImageW ? { flexBasis: p.headImageW } : undefined}
+              onClick={() =>
+                open({ kind: 'img', src: p.headImage!, caption: p.title }, gallery)
+              }
+            >
             <img src={p.headImage} alt={`${p.title} logo`} />
           </div>
         )}
@@ -903,14 +982,15 @@ function ProjectCard({ p }: { p: Project }) {
       {((p.media && p.media.length > 0) || (p.colors && p.colors.length > 0)) && (
         <MediaStrip media={p.media} colors={p.colors} />
       )}
-    </article>
+      </article>
+    </GalleryCtx.Provider>
   )
 }
 
 function App() {
   const [active, setActive] = useState('branding')
   const [menuOpen, setMenuOpen] = useState(false)
-  const [lb, setLb] = useState<Lightbox | null>(null)
+  const [lb, setLb] = useState<LightboxState | null>(null)
 
   useEffect(() => {
     if (!menuOpen) return
@@ -938,8 +1018,24 @@ function App() {
   }, [])
 
   return (
-    <LightboxCtx.Provider value={setLb}>
-      <LightboxView lb={lb} onClose={() => setLb(null)} />
+    <LightboxCtx.Provider
+      value={(item, gallery) => {
+        const items = gallery && gallery.length ? gallery : [item]
+        const found = items.findIndex((i) => i.src === item.src && i.kind === item.kind)
+        setLb({ items, index: found >= 0 ? found : 0 })
+      }}
+    >
+      <LightboxView
+        lb={lb}
+        onClose={() => setLb(null)}
+        onNav={(d) =>
+          setLb((l) =>
+            l
+              ? { items: l.items, index: (l.index + d + l.items.length) % l.items.length }
+              : l,
+          )
+        }
+      />
       <header className="site-header">
         <div className="container header-inner">
           <a className="brand" href="#top">
