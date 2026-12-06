@@ -1,4 +1,11 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react'
 import './App.css'
 
 type Layer = { src: string; x: number; y?: number; b?: number; w: number; z?: number }
@@ -567,6 +574,44 @@ const ART: Project[] = [
   },
 ]
 
+type Lightbox = { kind: 'img' | 'video'; src: string }
+
+const LightboxCtx = createContext<(lb: Lightbox) => void>(() => {})
+
+function LightboxView({ lb, onClose }: { lb: Lightbox | null; onClose: () => void }) {
+  useEffect(() => {
+    if (!lb) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [lb, onClose])
+  if (!lb) return null
+  return (
+    <div className="lb" onClick={onClose} role="dialog" aria-modal="true">
+      <button className="lb-x" onClick={onClose} aria-label="Close">
+        ×
+      </button>
+      {lb.kind === 'video' ? (
+        <video
+          src={lb.src}
+          controls
+          autoPlay
+          className="lb-media"
+          onClick={(e) => e.stopPropagation()}
+        />
+      ) : (
+        <img src={lb.src} alt="" className="lb-media" onClick={(e) => e.stopPropagation()} />
+      )}
+    </div>
+  )
+}
+
 function inkOn(hex: string) {
   const n = parseInt(hex.replace('#', ''), 16)
   const r = (n >> 16) & 255
@@ -578,14 +623,21 @@ function inkOn(hex: string) {
 function MediaItem({ item }: { item: Exclude<Media, Row> }) {
   const [failed, setFailed] = useState(false)
   const [ratio, setRatio] = useState<number>()
+  const open = useContext(LightboxCtx)
+  const canOpen = !failed && item.type !== 'yt'
   return (
     <figure className="media-item">
       <div
-        className={`media-frame${failed ? ' missing' : ''}`}
+        className={`media-frame${failed ? ' missing' : ''}${canOpen ? ' clickable' : ''}`}
         style={{
           aspectRatio: item.type === 'yt' ? '16 / 9' : ratio ? `${ratio}` : '1',
           backgroundColor: item.bg,
         }}
+        onClick={
+          canOpen
+            ? () => open({ kind: item.type === 'video' ? 'video' : 'img', src: item.src })
+            : undefined
+        }
       >
         {failed ? (
           <span className="missing-hint">{item.src}</span>
@@ -655,8 +707,18 @@ function TileBox({ t, paletteColors }: { t: Tile; paletteColors?: string[] }) {
       </div>
     )
   }
+  const open = useContext(LightboxCtx)
+  const payload = t.video
+    ? ({ kind: 'video', src: t.video } as Lightbox)
+    : t.img
+      ? ({ kind: 'img', src: t.img } as Lightbox)
+      : null
   return (
-    <div className="tile" style={style}>
+    <div
+      className={`tile${payload ? ' clickable' : ''}`}
+      style={style}
+      onClick={payload ? () => open(payload) : undefined}
+    >
       {t.yt ? (
         <iframe
           src={`https://www.youtube.com/embed/${t.yt}`}
@@ -689,7 +751,11 @@ function TileBox({ t, paletteColors }: { t: Tile; paletteColors?: string[] }) {
           src={l.src}
           alt=""
           loading="lazy"
-          className="tile-layer"
+          className="tile-layer clickable"
+          onClick={(e) => {
+            e.stopPropagation()
+            open({ kind: 'img', src: l.src })
+          }}
           style={{
             left: `${l.x}%`,
             top: l.y !== undefined ? `${l.y}%` : undefined,
@@ -804,11 +870,16 @@ function Section({
 }
 
 function ProjectCard({ p }: { p: Project }) {
+  const open = useContext(LightboxCtx)
   return (
     <article className="project">
       <div className="project-head">
         {p.headImage && (
-          <div className="desc-img" style={p.headImageW ? { flexBasis: p.headImageW } : undefined}>
+          <div
+            className="desc-img clickable"
+            style={p.headImageW ? { flexBasis: p.headImageW } : undefined}
+            onClick={() => open({ kind: 'img', src: p.headImage! })}
+          >
             <img src={p.headImage} alt={`${p.title} logo`} />
           </div>
         )}
@@ -839,6 +910,7 @@ function ProjectCard({ p }: { p: Project }) {
 function App() {
   const [active, setActive] = useState('branding')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [lb, setLb] = useState<Lightbox | null>(null)
 
   useEffect(() => {
     if (!menuOpen) return
@@ -866,7 +938,8 @@ function App() {
   }, [])
 
   return (
-    <>
+    <LightboxCtx.Provider value={setLb}>
+      <LightboxView lb={lb} onClose={() => setLb(null)} />
       <header className="site-header">
         <div className="container header-inner">
           <a className="brand" href="#top">
@@ -1023,7 +1096,7 @@ function App() {
           </p>
         </div>
       </footer>
-    </>
+    </LightboxCtx.Provider>
   )
 }
 
