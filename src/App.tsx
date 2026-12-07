@@ -2,6 +2,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useRef,
   useState,
   type CSSProperties,
   type ReactNode,
@@ -55,6 +56,7 @@ type Project = {
   delivered?: string
   headImage?: string
   headImageW?: number
+  headImageTop?: number
   noHeadGallery?: boolean
   highlights?: string[]
   colors?: string[]
@@ -217,14 +219,18 @@ const BRANDING: Project[] = [
         type: 'row',
         height: 400,
         tiles: [
-          { img: `${DKB}/DKhaven-logo template -01.png`, bg: '#000000' },
-          { img: `${DKB}/Businesscards.png`, fit: 'cover' },
+          { img: `${DKB}/DKhaven-logo template -01.png`, bg: '#000000', lbcap: 'Primary Logo' },
+          {
+            img: `${DKB}/Businesscards.png`,
+            fit: 'cover',
+            lbcap: 'Business Card Front and Back Design',
+          },
           {
             stack: [
-              { bg: '#000000', cap: '#FFFFFF' },
+              { bg: '#000000', cap: '#ffffff' },
               { bg: '#ffffff', cap: '#000000' },
               { bg: '#222222', cap: '#222222' },
-              { bg: '#379d9d', cap: '#379D9D' },
+              { bg: '#379d9d', cap: '#379d9d' },
             ],
           },
         ],
@@ -281,18 +287,36 @@ const BRANDING: Project[] = [
         type: 'row',
         height: 320,
         tiles: [
-          { flex: 1, img: `${BAK}/logo.jpeg`, bg: '#ffffff' },
-          { flex: 2.2, img: `${BAK}/BAbus-card.png`, fit: 'cover' },
+          { flex: 1, img: `${BAK}/logo.jpeg`, bg: '#ffffff', lbcap: 'Primary Logo' },
+          {
+            flex: 2.2,
+            img: `${BAK}/BAbus-card.png`,
+            fit: 'cover',
+            lbcap: 'Business Card Front and Back Design',
+          },
         ],
       },
       {
         type: 'row',
         height: 300,
         tiles: [
-          { img: `${BAK}/BAproduct pkg-cropped.png`, bg: '#ffffff' },
+          {
+            img: `${BAK}/BAproduct pkg-cropped.png`,
+            bg: '#ffffff',
+            lbcap: 'Product Packaging Design',
+          },
           {
             bg: '#d69447',
-            layers: [{ src: `${BAK}/catalog.png`, x: 9, y: 10, w: 82, z: 1 }],
+            layers: [
+              {
+                src: `${BAK}/catalog.png`,
+                x: 9,
+                y: 10,
+                w: 82,
+                z: 1,
+                lbcap: 'Product Catalogue Layout Design',
+              },
+            ],
           },
         ],
       },
@@ -300,8 +324,12 @@ const BRANDING: Project[] = [
         type: 'row',
         height: 400,
         tiles: [
-          { img: `${BAK}/social media post.jpeg`, fit: 'cover' },
-          { img: `${BAK}/sweet treat.png`, fit: 'cover' },
+          {
+            img: `${BAK}/social media post.jpeg`,
+            fit: 'cover',
+            lbcap: 'Promotional Material',
+          },
+          { img: `${BAK}/sweet treat.png`, fit: 'cover', lbcap: 'Promotional Material' },
         ],
       },
     ],
@@ -321,30 +349,48 @@ const PRINT_DIGITAL: Project[] = [
       {
         type: 'row',
         height: 320,
+        caption:
+          '3D PROMOTIONAL DISPLAY UNIT - to promote the Johnny Walker\'s special bottle edition for Trinidad and Tobago.',
         tiles: [
-          { img: `${JW}/display-1.jpeg`, fit: 'cover' },
-          { img: `${JW}/display-2.jpeg`, fit: 'cover' },
-          { img: `${JW}/display-3.jpeg`, fit: 'cover' },
-          { img: `${JW}/display-4.jpeg`, fit: 'cover' },
-        ],
-      },
-      {
-        type: 'row',
-        title: 'Printed Promotional Materials',
-        height: 280,
-        tiles: [
-          { img: `${JW}/table-tent-1.png`, bg: GRAY },
-          { img: `${JW}/table-tent-2.png`, bg: GRAY },
-          { img: `${JW}/table-tent-3.png`, bg: GRAY },
+          { img: `${JW}/display-1.jpeg`, fit: 'cover', lbcap: '3D Display Unit Front' },
+          {
+            img: `${JW}/display-2.jpeg`,
+            fit: 'cover',
+            lbcap: '3D Display Unit Right Side',
+          },
+          { img: `${JW}/display-3.jpeg`, fit: 'cover', lbcap: '3D Display Unit Left Side' },
+          { img: `${JW}/display-4.jpeg`, fit: 'cover', lbcap: '3D Display Unit Back' },
         ],
       },
       {
         type: 'row',
         height: 280,
         tiles: [
-          { img: `${JW}/Printed Promotional Material.jpeg`, bg: GRAY },
-          { img: `${JW}/Printed Promotional Material1.jpeg`, bg: GRAY },
-          { img: `${JW}/Printed Promotional Material2.jpeg`, bg: GRAY },
+          { img: `${JW}/table-tent-1.png`, bg: GRAY, lbcap: 'Table Tent' },
+          { img: `${JW}/table-tent-2.png`, bg: GRAY, lbcap: 'Wobbler' },
+          { img: `${JW}/table-tent-3.png`, bg: GRAY, lbcap: 'Wobbler' },
+        ],
+      },
+      {
+        type: 'row',
+        height: 280,
+        caption: 'PRINTED PROMOTIONAL MATERIALS',
+        tiles: [
+          {
+            img: `${JW}/Printed Promotional Material.jpeg`,
+            bg: GRAY,
+            lbcap: 'Acrylic Table Tent Print',
+          },
+          {
+            img: `${JW}/Printed Promotional Material1.jpeg`,
+            bg: GRAY,
+            lbcap: 'Promotional Material',
+          },
+          {
+            img: `${JW}/Printed Promotional Material2.jpeg`,
+            bg: GRAY,
+            lbcap: 'Promotional Material',
+          },
         ],
       },
     ],
@@ -365,12 +411,14 @@ const PRINT_DIGITAL: Project[] = [
             flex: 0.85,
             bg: GRAY,
             subcap: 'Printed Cocktail Menu',
+            lbcap: 'Printed Menu',
           },
           {
             img: '/assets/branding/red-bull/digital-menu.png',
             flex: 2.15,
             bg: GRAY,
             subcap: 'Digital Screen Display Cocktail Menu',
+            lbcap: 'Digital Menu',
           },
         ],
       },
@@ -391,8 +439,22 @@ const PRINT_DIGITAL: Project[] = [
           {
             bg: '#f0f0f0',
             layers: [
-              { src: '/assets/branding/hennessy/backlit-poster.jpeg', x: 12, y: 6, w: 30, z: 1 },
-              { src: '/assets/branding/hennessy/backlit-poster1.png', x: 58, y: 7, w: 28, z: 1 },
+              {
+                src: '/assets/branding/hennessy/backlit-poster.jpeg',
+                x: 12,
+                y: 6,
+                w: 30,
+                z: 1,
+                lbcap: 'Backlit Poster Design',
+              },
+              {
+                src: '/assets/branding/hennessy/backlit-poster1.png',
+                x: 58,
+                y: 7,
+                w: 28,
+                z: 1,
+                lbcap: 'Backlit Poster Display',
+              },
             ],
           },
         ],
@@ -401,7 +463,14 @@ const PRINT_DIGITAL: Project[] = [
         type: 'row',
         caption: 'DIGITAL SCREEN DISPLAY MENU -  Promoting Hennessy with  Red Bull for A.S.Brydens at Club Foreign Bar',
         height: 0,
-        tiles: [{ img: '/assets/branding/hennessy/digital screen display.jpeg', fit: 'cover', aspect: 1.5 }],
+        tiles: [
+          {
+            img: '/assets/branding/hennessy/digital screen display.jpeg',
+            fit: 'cover',
+            aspect: 1.5,
+            lbcap: 'Digital Display Design',
+          },
+        ],
       },
     ],
   },
@@ -419,10 +488,38 @@ const PRINT_DIGITAL: Project[] = [
           {
             bg: '#d3d3d3',
             layers: [
-              { src: '/assets/print/brydens-catalogue/catalogue-1.png', x: 5, y: 8, w: 46, z: 1 },
-              { src: '/assets/print/brydens-catalogue/catalogue-2.png', x: 29, y: 2, w: 55, z: 2 },
-              { src: '/assets/print/brydens-catalogue/catalogue-3.png', x: 7, y: 44, w: 44, z: 3 },
-              { src: '/assets/print/brydens-catalogue/catalogue-4.png', x: 32, y: 34, w: 54, z: 4 },
+              {
+                src: '/assets/print/brydens-catalogue/catalogue-1.png',
+                x: 5,
+                y: 8,
+                w: 46,
+                z: 1,
+                lbcap: 'Catalogue Layout Design',
+              },
+              {
+                src: '/assets/print/brydens-catalogue/catalogue-2.png',
+                x: 29,
+                y: 2,
+                w: 55,
+                z: 2,
+                lbcap: 'Catalogue Layout Design',
+              },
+              {
+                src: '/assets/print/brydens-catalogue/catalogue-3.png',
+                x: 7,
+                y: 44,
+                w: 44,
+                z: 3,
+                lbcap: 'Catalogue Layout Design',
+              },
+              {
+                src: '/assets/print/brydens-catalogue/catalogue-4.png',
+                x: 32,
+                y: 34,
+                w: 54,
+                z: 4,
+                lbcap: 'Catalogue Layout Design',
+              },
             ],
           },
         ],
@@ -444,20 +541,51 @@ const SOCIAL: Project[] = [
         type: 'row',
         height: 0,
         tiles: [
-          { video: '/assets/social/social/Anyscreen - promo1_1.mp4', bg: '#0e1a2b', aspect: 9 / 16 },
-          { video: '/assets/social/social/invite friends promo.mp4', bg: '#0e1a2b', aspect: 9 / 16 },
-          { img: '/assets/social/social/leaderboard.png', bg: '#0e1a2b', aspect: 9 / 16 },
+          {
+            video: '/assets/social/social/Anyscreen - promo1_1.mp4',
+            bg: '#0e1a2b',
+            aspect: 9 / 16,
+            lbcap: 'All Fours Arena Promotion Video',
+          },
+          {
+            video: '/assets/social/social/invite friends promo.mp4',
+            bg: '#0e1a2b',
+            aspect: 9 / 16,
+            lbcap: 'All Fours Arena Promotion Video',
+          },
+          {
+            img: '/assets/social/social/leaderboard.png',
+            bg: '#0e1a2b',
+            aspect: 9 / 16,
+            lbcap: 'Social Media Post',
+          },
         ],
       },
       {
         type: 'row',
         height: 280,
-        note: 'A sample of the carousel images designed for posts to engage players.',
+        caption: 'SOCIAL MEDIA CAROUSEL POST',
         tiles: [
-          { img: '/assets/social/social/A4ACAROUSEL_Page 1.png', fit: 'cover' },
-          { img: '/assets/social/social/A4ACAROUSEL_Page 2.png', fit: 'cover' },
-          { img: '/assets/social/social/A4ACAROUSEL_Page 5.png', fit: 'cover' },
-          { img: '/assets/social/social/A4ACAROUSEL_Page 6.png', fit: 'cover' },
+          {
+            img: '/assets/social/social/A4ACAROUSEL_Page 1.png',
+            fit: 'cover',
+            lbcap: 'All Fours Arena Carousel Design',
+          },
+          {
+            img: '/assets/social/social/A4ACAROUSEL_Page 2.png',
+            fit: 'cover',
+            lbcap: 'All Fours Arena Carousel Design',
+          },
+          {
+            img: '/assets/social/social/A4ACAROUSEL_Page 5.png',
+            fit: 'cover',
+            lbcap: 'All Fours Arena Carousel Design',
+          },
+          {
+            img: '/assets/social/social/A4ACAROUSEL_Page 6.png',
+            fit: 'cover',
+            lbcap: 'All Fours Arena Carousel Design',
+          },
         ],
       },
     ],
@@ -466,17 +594,34 @@ const SOCIAL: Project[] = [
     title: 'DK Haven Ltd.',
     description:
       'Collaborated with DK Haven hair salon and spa to create engaging social media advertisements for Facebook and Instagram. Designed promotional materials for training workshops and special events, ensuring a consistent and professional brand presence. Delivered visually appealing campaigns that resonated with their target audience.',
-    headImage: '/assets/social/social/icon DK.png',
+    headImage: '/assets/branding/dk-haven/DKhaven-logo template -01-cropped.png',
+    headImageW: 88,
     noHeadGallery: true,
     media: [
       {
         type: 'row',
         height: 340,
         tiles: [
-          { img: '/assets/social/social/ad-5.jpeg', fit: 'cover' },
-          { img: '/assets/social/social/ad-2.jpeg', fit: 'cover' },
-          { img: '/assets/social/social/ad-3.jpeg', fit: 'cover' },
-          { img: '/assets/social/social/ad-1.jpeg', fit: 'cover' },
+          {
+            img: '/assets/social/social/ad-5.jpeg',
+            fit: 'cover',
+            lbcap: 'Social Media Post',
+          },
+          {
+            img: '/assets/social/social/ad-2.jpeg',
+            fit: 'cover',
+            lbcap: 'Social Media Post',
+          },
+          {
+            img: '/assets/social/social/ad-3.jpeg',
+            fit: 'cover',
+            lbcap: 'Social Media Post',
+          },
+          {
+            img: '/assets/social/social/ad-1.jpeg',
+            fit: 'cover',
+            lbcap: 'Social Media Post',
+          },
         ],
       },
     ],
@@ -493,10 +638,20 @@ const THREE_D: Project[] = [
         type: 'row',
         height: 300,
         tiles: [
-          { img: '/assets/3d/3d/sword.JPG', fit: 'cover' },
-          { video: '/assets/videos/3d warrior walking to sword.mp4' },
-          { img: '/assets/3d/3d/treasure-chests.JPG', fit: 'cover' },
-          { video: '/assets/videos/treasure chest animation0001-0250.mkv' },
+          { img: '/assets/3d/3d/sword.JPG', fit: 'cover', lbcap: '3D Sword' },
+          {
+            video: '/assets/videos/3d warrior walking to sword.mp4',
+            lbcap: '3D Warrior and Sword Video',
+          },
+          {
+            img: '/assets/3d/3d/treasure-chests.JPG',
+            fit: 'cover',
+            lbcap: '3D Treasure Chest',
+          },
+          {
+            video: '/assets/videos/treasure chest animation0001-0250.mkv',
+            lbcap: '3D Treasure Chest Video',
+          },
         ],
       },
     ],
@@ -510,9 +665,17 @@ const THREE_D: Project[] = [
         type: 'row',
         height: 300,
         tiles: [
-          { img: '/assets/3d/3d/2d-character.JPG', fit: 'cover' },
-          { img: '/assets/3d/3d/3d-character.JPG', fit: 'cover' },
-          { img: '/assets/3d/3d/3d-character-color.JPG', fit: 'cover' },
+          { img: '/assets/3d/3d/2d-character.JPG', fit: 'cover', lbcap: '2D Character' },
+          {
+            img: '/assets/3d/3d/upscale 3D Character.JPG',
+            fit: 'cover',
+            lbcap: '3D Character',
+          },
+          {
+            img: '/assets/3d/3d/colored 3d character.JPG',
+            fit: 'cover',
+            lbcap: '3D Character with Color',
+          },
         ],
       },
       {
@@ -538,8 +701,13 @@ const ART: Project[] = [
         caption: 'Realism art',
         height: 400,
         tiles: [
-          { img: '/assets/art/fine art/sweet-crab.JPG', fit: 'cover' },
-          { img: '/assets/art/fine art/Batteaux Bay.JPG', fit: 'cover', flex: 1.6 },
+          { img: '/assets/art/fine art/sweet-crab.JPG', fit: 'cover', lbcap: 'Sweet Crab' },
+          {
+            img: '/assets/art/fine art/Batteaux Bay.JPG',
+            fit: 'cover',
+            flex: 1.6,
+            lbcap: 'Batteaux Bay',
+          },
         ],
       },
       {
@@ -547,9 +715,17 @@ const ART: Project[] = [
         caption: 'Abstract art',
         height: 400,
         tiles: [
-          { img: '/assets/art/fine art/fracture.jpg', fit: 'cover' },
-          { img: '/assets/art/fine art/celestial-prism.JPG', fit: 'cover' },
-          { img: '/assets/art/fine art/snow-cone jook.png', fit: 'cover' },
+          { img: '/assets/art/fine art/fracture.jpg', fit: 'cover', lbcap: 'Fracture' },
+          {
+            img: '/assets/art/fine art/celestial-prism.JPG',
+            fit: 'cover',
+            lbcap: 'Celestial Prism',
+          },
+          {
+            img: '/assets/art/fine art/snow-cone jook.png',
+            fit: 'cover',
+            lbcap: 'Snow Cone Jook',
+          },
         ],
       },
     ],
@@ -563,23 +739,39 @@ const ART: Project[] = [
         type: 'row',
         height: 300,
         tiles: [
-          { img: '/assets/art/fine art/micro-1 (1).jpeg', fit: 'cover' },
-          { img: '/assets/art/fine art/micro-2.jpeg', fit: 'cover' },
+          {
+            img: '/assets/art/fine art/micro-1 (1).jpeg',
+            fit: 'cover',
+            lbcap: 'Red Cotton Bug',
+          },
+          {
+            img: '/assets/art/fine art/micro-2.jpeg',
+            fit: 'cover',
+            lbcap: 'Oculate Dancer - Dragon Fly',
+          },
         ],
       },
       {
         type: 'row',
         height: 300,
         tiles: [
-          { img: '/assets/art/fine art/micro-3.jpeg', fit: 'cover' },
-          { img: '/assets/art/fine art/micro-4.jpg', fit: 'cover' },
+          {
+            img: '/assets/art/fine art/micro-3.jpeg',
+            fit: 'cover',
+            lbcap: 'Morning Dew',
+          },
+          {
+            img: '/assets/art/fine art/micro-4.jpg',
+            fit: 'cover',
+            lbcap: 'Bordered Patch Butterfly',
+          },
         ],
       },
     ],
   },
 ]
 
-type Lightbox = { kind: 'img' | 'video'; src: string; caption?: string }
+type Lightbox = { kind: 'img' | 'video' | 'yt'; src: string; caption?: string }
 type LightboxState = { items: Lightbox[]; index: number }
 
 const LightboxCtx = createContext<(item: Lightbox, gallery?: Lightbox[]) => void>(
@@ -587,20 +779,100 @@ const LightboxCtx = createContext<(item: Lightbox, gallery?: Lightbox[]) => void
 )
 const GalleryCtx = createContext<Lightbox[]>([])
 
+/* ---------- YouTube single-play coordination ---------- */
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const ytPlayers: any[] = []
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let ytApiPromise: Promise<any> | null = null
+
+function ensureYtApi() {
+  if (!ytApiPromise) {
+    ytApiPromise = new Promise((resolve) => {
+      const w = window as unknown as { YT?: unknown; onYouTubeIframeAPIReady?: () => void }
+      if (w.YT) return resolve(w.YT)
+      w.onYouTubeIframeAPIReady = () => resolve(w.YT)
+      const s = document.createElement('script')
+      s.src = 'https://www.youtube.com/iframe_api'
+      document.head.appendChild(s)
+    })
+  }
+  return ytApiPromise
+}
+
+function pauseOtherMedia(keep?: { yt?: unknown; video?: HTMLVideoElement }) {
+  ytPlayers.forEach((p) => {
+    if (p === keep?.yt) return
+    try {
+      p.pauseVideo?.()
+    } catch {
+      /* player already destroyed */
+    }
+  })
+  document.querySelectorAll('video').forEach((v) => {
+    if (v !== keep?.video && !v.paused) v.pause()
+  })
+}
+
+let ytUid = 0
+
+function YtIframe({ id, title, autoplay }: { id: string; title: string; autoplay?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [uid] = useState(() => `yt-${++ytUid}`)
+  useEffect(() => {
+    let player: { pauseVideo?: () => void; destroy?: () => void } | null = null
+    let cancelled = false
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    ensureYtApi().then((YT: any) => {
+      if (cancelled || !ref.current) return
+      player = new YT.Player(uid, {
+        videoId: id,
+        playerVars: { origin: location.origin, autoplay: autoplay ? 1 : 0 },
+        events: {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          onStateChange: (e: any) => {
+            if (e.data === YT.PlayerState.PLAYING) pauseOtherMedia({ yt: player })
+          },
+        },
+      })
+      ytPlayers.push(player)
+      ref.current!.querySelector('iframe')?.setAttribute('title', title)
+    })
+    return () => {
+      cancelled = true
+      if (player) {
+        const i = ytPlayers.indexOf(player)
+        if (i >= 0) ytPlayers.splice(i, 1)
+        player.destroy?.()
+      }
+    }
+  }, [id, uid, title, autoplay])
+  return <div ref={ref} id={uid} className="yt-holder" />
+}
+
+if (import.meta.env.DEV) {
+  ;(window as unknown as { __ytPlayers: unknown }).__ytPlayers = ytPlayers
+}
+
 function galleryOf(p: Project): Lightbox[] {
   const items: Lightbox[] = []
   if (p.headImage && !p.noHeadGallery)
     items.push({ kind: 'img', src: p.headImage, caption: p.title })
   const walk = (t: Tile) => {
-    if (t.video) items.push({ kind: 'video', src: t.video, caption: t.lbcap })
+    if (t.yt) items.push({ kind: 'yt', src: t.yt, caption: t.lbcap })
+    else if (t.video) items.push({ kind: 'video', src: t.video, caption: t.lbcap })
     else if (t.img) items.push({ kind: 'img', src: t.img, caption: t.lbcap })
     t.layers?.forEach((l) => items.push({ kind: 'img', src: l.src, caption: l.lbcap }))
     t.stack?.forEach(walk)
   }
   for (const m of p.media ?? []) {
     if ('tiles' in m) m.tiles.forEach(walk)
-    else if (m.type !== 'yt')
-      items.push({ kind: m.type === 'video' ? 'video' : 'img', src: m.src, caption: m.caption })
+    else
+      items.push({
+        kind: m.type === 'video' ? 'video' : m.type === 'yt' ? 'yt' : 'img',
+        src: m.src,
+        caption: m.caption,
+      })
   }
   return items
 }
@@ -663,6 +935,10 @@ function LightboxView({
       <figure key={it.src} className="lb-fig" onClick={(e) => e.stopPropagation()}>
         {it.kind === 'video' ? (
           <video src={it.src} controls autoPlay className="lb-media" />
+        ) : it.kind === 'yt' ? (
+          <div className="lb-yt">
+            <YtIframe id={it.src} title={it.caption ?? 'YouTube video'} autoplay />
+          </div>
         ) : (
           <img src={it.src} alt="" className="lb-media" />
         )}
@@ -727,12 +1003,19 @@ function MediaItem({ item }: { item: Exclude<Media, Row> }) {
             onError={() => setFailed(true)}
           />
         ) : item.type === 'yt' ? (
-          <iframe
-            src={`https://www.youtube.com/embed/${item.src}`}
-            title={item.caption ?? 'YouTube video'}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
+          <>
+            <YtIframe id={item.src} title={item.caption ?? 'YouTube video'} />
+            <button
+              className="tile-expand"
+              aria-label="Open in lightbox"
+              onClick={(e) => {
+                e.stopPropagation()
+                open({ kind: 'yt', src: item.src, caption: item.caption }, gallery)
+              }}
+            >
+              ⤢
+            </button>
+          </>
         ) : (
           <img
             src={item.src}
@@ -795,12 +1078,19 @@ function TileBox({ t, paletteColors }: { t: Tile; paletteColors?: string[] }) {
       onClick={payload ? () => open(payload, gallery) : undefined}
     >
       {t.yt ? (
-        <iframe
-          src={`https://www.youtube.com/embed/${t.yt}`}
-          title="YouTube video"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        />
+        <>
+          <YtIframe id={t.yt} title="YouTube video" />
+          <button
+            className="tile-expand"
+            aria-label="Open in lightbox"
+            onClick={(e) => {
+              e.stopPropagation()
+              open({ kind: 'yt', src: t.yt!, caption: t.lbcap }, gallery)
+            }}
+          >
+            ⤢
+          </button>
+        </>
       ) : t.video ? (
         failed ? (
           <span className="missing-hint">{t.video}</span>
@@ -845,7 +1135,7 @@ function TileBox({ t, paletteColors }: { t: Tile; paletteColors?: string[] }) {
           className={`tile-cap${t.cap.startsWith('#') ? ' hex' : ''}`}
           style={
             t.cap.startsWith('#')
-              ? { color: inkOn(t.cap), textShadow: 'none' }
+              ? { color: inkOn(t.bg ?? t.cap), textShadow: 'none' }
               : undefined
           }
         >
@@ -954,7 +1244,10 @@ function ProjectCard({ p }: { p: Project }) {
           {p.headImage && (
             <div
               className="desc-img clickable"
-              style={p.headImageW ? { flexBasis: p.headImageW } : undefined}
+              style={{
+                flexBasis: p.headImageW ?? 170,
+                marginTop: p.headImageTop,
+              }}
               onClick={() =>
                 open({ kind: 'img', src: p.headImage!, caption: p.title }, gallery)
               }
@@ -1000,6 +1293,16 @@ function App() {
     document.addEventListener('click', close)
     return () => document.removeEventListener('click', close)
   }, [menuOpen])
+
+  useEffect(() => {
+    const onPlay = (e: Event) => {
+      const vid = e.target as HTMLVideoElement
+      if (vid.tagName !== 'VIDEO') return
+      pauseOtherMedia({ video: vid })
+    }
+    document.addEventListener('play', onPlay, true)
+    return () => document.removeEventListener('play', onPlay, true)
+  }, [])
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -1081,18 +1384,27 @@ function App() {
         <section id="about">
           <div className="container">
             <div className="panel">
-              <h3>About Me</h3>
-              <p>
-                My name is Trister Hosang, and I am a graphic designer with a passion for art. I
-                specialize in creating impactful print, branding, and digital marketing materials. My
-                work combines creativity and strategic thinking to deliver designs that meet each
-                project's unique goals.
-              </p>
-              <p>
-                As I continue to grow in my craft, I am expanding into new areas like 3D design and
-                augmented reality, while also refining my web design skills to broaden my scope of
-                expertise.
-              </p>
+              <div className="about-inner">
+                <img
+                  src="/assets/images/tristerprofilepic.png"
+                  alt="Trister Hosang"
+                  className="about-pic"
+                />
+                <div>
+                  <h3>About Me</h3>
+                  <p>
+                    Hello my name is Trister Hosang, and I am a graphic designer with a passion for
+                    art. I specialize in creating impactful print, branding, and digital marketing
+                    materials. My work combines creativity and strategic thinking to deliver designs
+                    that meet each project's unique goals.
+                  </p>
+                  <p>
+                    As I continue to grow in my craft, I am expanding into new areas like 3D design
+                    and augmented reality, while also refining my web design skills to broaden my
+                    scope of expertise.
+                  </p>
+                </div>
+              </div>
             </div>
 
             <div className="panel">
