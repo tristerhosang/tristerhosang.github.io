@@ -299,7 +299,8 @@ section {
 }
 
 .desc-img {
-  flex: 0 0 170px;
+  flex: 0 0 auto;
+  width: 170px;
   align-self: flex-start;
 }
 
@@ -361,6 +362,7 @@ section {
 
 .tile {
   position: relative;
+  box-sizing: border-box;
   flex: 1;
   min-width: 0;
   border-radius: 10px;
@@ -414,6 +416,10 @@ section {
 
 .tile-layer {
   position: absolute;
+  left: var(--x);
+  top: var(--y);
+  bottom: var(--b);
+  width: var(--w);
   filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.4));
 }
 
@@ -718,12 +724,24 @@ section {
   .tile {
     flex: none;
     width: 100%;
-    min-height: 200px;
-    aspect-ratio: 4 / 3;
+    min-height: var(--mh, 200px);
+    aspect-ratio: var(--ar, 4 / 3);
+  }
+
+  .tile-layer {
+    margin-left: var(--mx, 0);
+    margin-top: var(--my, 0);
+    left: var(--lx, var(--x));
+    top: var(--ly, var(--y));
+    width: var(--lw, var(--w));
+  }
+
+  .project-head {
+    flex-direction: column;
   }
 
   .desc-img {
-    flex-basis: 130px;
+    max-width: 130px;
   }
 
 }

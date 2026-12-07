@@ -17,6 +17,9 @@ type Layer = {
   w: number
   z?: number
   lbcap?: string
+  mx?: number
+  my?: number
+  mw?: number
 }
 
 type Tile = {
@@ -35,6 +38,9 @@ type Tile = {
   palette?: boolean
   stack?: Tile[]
   dir?: 'column' | 'row'
+  mx?: number
+  my?: number
+  mar?: number
 }
 
 type Row = {
@@ -438,6 +444,7 @@ const PRINT_DIGITAL: Project[] = [
         tiles: [
           {
             bg: '#f0f0f0',
+            mar: 0.72,
             layers: [
               {
                 src: '/assets/branding/hennessy/backlit-poster.jpeg',
@@ -446,6 +453,9 @@ const PRINT_DIGITAL: Project[] = [
                 w: 30,
                 z: 1,
                 lbcap: 'Backlit Poster Design',
+                mx: 24,
+                my: 4,
+                mw: 52,
               },
               {
                 src: '/assets/branding/hennessy/backlit-poster1.png',
@@ -454,6 +464,9 @@ const PRINT_DIGITAL: Project[] = [
                 w: 28,
                 z: 1,
                 lbcap: 'Backlit Poster Display',
+                mx: 24,
+                my: 50,
+                mw: 52,
               },
             ],
           },
@@ -487,6 +500,8 @@ const PRINT_DIGITAL: Project[] = [
         tiles: [
           {
             bg: '#d3d3d3',
+            mx: 6,
+            my: 10,
             layers: [
               {
                 src: '/assets/print/brydens-catalogue/catalogue-1.png',
@@ -507,7 +522,7 @@ const PRINT_DIGITAL: Project[] = [
               {
                 src: '/assets/print/brydens-catalogue/catalogue-3.png',
                 x: 7,
-                y: 44,
+                y: 37,
                 w: 44,
                 z: 3,
                 lbcap: 'Catalogue Layout Design',
@@ -515,7 +530,7 @@ const PRINT_DIGITAL: Project[] = [
               {
                 src: '/assets/print/brydens-catalogue/catalogue-4.png',
                 x: 32,
-                y: 34,
+                y: 27,
                 w: 54,
                 z: 4,
                 lbcap: 'Catalogue Layout Design',
@@ -1066,11 +1081,19 @@ function TileBox({ t, paletteColors }: { t: Tile; paletteColors?: string[] }) {
   }
   const open = useContext(LightboxCtx)
   const gallery = useContext(GalleryCtx)
+  const [ar, setAr] = useState<number>()
   const payload = t.video
     ? ({ kind: 'video', src: t.video, caption: t.lbcap } as Lightbox)
     : t.img
       ? ({ kind: 'img', src: t.img, caption: t.lbcap } as Lightbox)
       : null
+  const mobileAr = t.mar ?? (t.yt ? '16 / 9' : ar ? `${ar}` : undefined)
+  if (mobileAr) {
+    ;(style as Record<string, string>)['--ar'] = `${mobileAr}`
+    ;(style as Record<string, string>)['--mh'] = '0px'
+  }
+  if (t.mx) (style as Record<string, string>)['--mx'] = `${t.mx}%`
+  if (t.my) (style as Record<string, string>)['--my'] = `${t.my}%`
   return (
     <div
       className={`tile${payload ? ' clickable' : ''}`}
@@ -1095,7 +1118,15 @@ function TileBox({ t, paletteColors }: { t: Tile; paletteColors?: string[] }) {
         failed ? (
           <span className="missing-hint">{t.video}</span>
         ) : (
-          <video src={t.video} controls preload="metadata" onError={() => setFailed(true)} />
+          <video
+            src={t.video}
+            controls
+            preload="metadata"
+            onLoadedMetadata={(e) =>
+              setAr(e.currentTarget.videoWidth / e.currentTarget.videoHeight)
+            }
+            onError={() => setFailed(true)}
+          />
         )
       ) : t.img ? (
         failed ? (
@@ -1106,6 +1137,9 @@ function TileBox({ t, paletteColors }: { t: Tile; paletteColors?: string[] }) {
             alt=""
             loading="lazy"
             className={t.fit === 'cover' ? 'cover' : 'tile-img'}
+            onLoad={(e) =>
+              setAr(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)
+            }
             onError={() => setFailed(true)}
           />
         )
@@ -1121,13 +1155,18 @@ function TileBox({ t, paletteColors }: { t: Tile; paletteColors?: string[] }) {
             e.stopPropagation()
             open({ kind: 'img', src: l.src, caption: l.lbcap }, gallery)
           }}
-          style={{
-            left: `${l.x}%`,
-            top: l.y !== undefined ? `${l.y}%` : undefined,
-            bottom: l.b !== undefined ? `${l.b}%` : undefined,
-            width: `${l.w}%`,
-            zIndex: l.z ?? 1,
-          }}
+          style={
+            {
+              '--x': `${l.x}%`,
+              '--y': l.y !== undefined ? `${l.y}%` : 'auto',
+              '--b': l.b !== undefined ? `${l.b}%` : 'auto',
+              '--w': `${l.w}%`,
+              '--lx': l.mx !== undefined ? `${l.mx}%` : undefined,
+              '--ly': l.my !== undefined ? `${l.my}%` : undefined,
+              '--lw': l.mw !== undefined ? `${l.mw}%` : undefined,
+              zIndex: l.z ?? 1,
+            } as CSSProperties
+          }
         />
       ))}
       {t.cap && (
@@ -1245,7 +1284,7 @@ function ProjectCard({ p }: { p: Project }) {
             <div
               className="desc-img clickable"
               style={{
-                flexBasis: p.headImageW ?? 170,
+                width: p.headImageW ?? 170,
                 marginTop: p.headImageTop,
               }}
               onClick={() =>
@@ -1396,7 +1435,8 @@ function App() {
                     Hello my name is Trister Hosang, and I am a graphic designer with a passion for
                     art. I specialize in creating impactful print, branding, and digital marketing
                     materials. My work combines creativity and strategic thinking to deliver designs
-                    that meet each project's unique goals.
+                    that meet each{' '}
+                    <span style={{ whiteSpace: 'nowrap' }}>project's unique goals</span>.
                   </p>
                   <p>
                     As I continue to grow in my craft, I am expanding into new areas like 3D design
